@@ -95,7 +95,7 @@ $("awardVideoDialog").addEventListener("close",()=>{$("awardVideo").pause()});
 let readerSeries=0,readerPage=0;
 function compactProject(item,i){
 const first=item.pages[0];
-return '<button class="compact-project" data-gallery="'+i+'" aria-label="View '+escapeHTML(item.title)+'"><span class="project-thumb"><span class="comic-page-view '+(first.screen?'screen-crop':'')+'"><img loading="lazy" src="'+previewImage(first.image)+'" alt=""></span></span><span class="project-label"><strong>'+escapeHTML(item.title)+'</strong><small>'+escapeHTML(item.publisher)+'</small><span class="project-view">View gallery →</span></span></button>';
+return '<button class="compact-project" data-gallery="'+i+'" aria-label="View '+escapeHTML(item.title)+'"><span class="project-thumb"><span class="comic-page-view '+(first.screen?'screen-crop':'')+'"><img loading="lazy" src="'+previewImage(first.image)+'" alt="'+escapeHTML(item.title+' — '+first.caption)+'"></span></span><span class="project-label"><strong>'+escapeHTML(item.title)+'</strong><small>'+escapeHTML(item.publisher)+'</small><span class="project-view">View gallery →</span></span></button>';
 }
 function updateShelfControls(id){
 const track=$(id);if(!track)return;
@@ -153,6 +153,6 @@ document.querySelectorAll("dialog").forEach(d=>d.addEventListener("click",e=>{if
 document.addEventListener("contextmenu",e=>{if(e.target.closest("img[data-artwork], .comic-preview img, #readerImage"))e.preventDefault()});
 document.addEventListener("dragstart",e=>{if(e.target.closest("img[data-artwork], .comic-preview img, #readerImage"))e.preventDefault()});
 function renderEditorialHome(){
- $("artGalleryTrack").innerHTML=art.map((item,i)=>'<button class="editorial-art-card" type="button" data-art="'+i+'"><img loading="lazy" data-artwork draggable="false" src="'+previewImage(item.image)+'" alt=""><span>'+escapeHTML(item.title)+'</span></button>').join("");
+ $("artGalleryTrack").innerHTML=art.map((item,i)=>'<button class="editorial-art-card" type="button" data-art="'+i+'" aria-label="View '+escapeHTML(item.title)+'"><img loading="lazy" data-artwork draggable="false" src="'+previewImage(item.image)+'" alt="'+escapeHTML(item.title+' — original artwork by Shrinidhi S. J.')+'"><span>'+escapeHTML(item.title)+'</span></button>').join("");
 }
 renderBooks();renderCompactBooks();renderEditorialHome();switchArchive("art");renderPortfolio();renderIllustrationProjects();renderRecognition();initShelves();
