@@ -535,3 +535,60 @@ body{background:#fff;color:var(--ink);font-size:14px}
 /* Consistent credit on book cards and in details. */
 .compact-book-copy .book-credit,.book-right .book-credit{color:#594c70;font-size:12px;line-height:1.4}
 .book-right #bookSubtitle[hidden]{display:none!important}
+
+/* V30 — original ink accent, fixed artwork reader and unified recognition shelf. */
+.hero-editorial-copy{
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(100px,29%);align-content:center;align-items:center;column-gap:14px;
+ background:radial-gradient(ellipse at 75% 24%,#e4d7fcbd 0%,transparent 57%),radial-gradient(ellipse at 28% 79%,#eee7ff 0%,transparent 63%),radial-gradient(ellipse at 90% 72%,#d9c8fb7a,transparent 55%);
+}
+.hero-editorial-copy h1{grid-column:1/-1}
+.hero-editorial-copy .kicker{grid-column:1;grid-row:2}
+.hero-editorial-copy .lead{grid-column:1;grid-row:3;margin-bottom:0}
+.hero-ink-accent{position:relative;grid-column:2;grid-row:2/4;align-self:center;justify-self:center;width:100%;max-width:205px;padding:7px 0 3px;isolation:isolate;pointer-events:none}
+.hero-ink-accent::before{content:"";position:absolute;z-index:-1;inset:4% -7%;background:radial-gradient(ellipse,#fff8 0%,#d9c8fb60 35%,transparent 69%);border-radius:50%}
+.hero-ink-accent img{width:100%;height:auto;display:block;mix-blend-mode:multiply;opacity:.88;filter:contrast(1.05)}
+#recognition .recognition-grid{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-template-columns:none;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 1px 6px;overscroll-behavior-inline:contain}
+#recognition .compact-recognition{scroll-snap-align:start;min-height:113px;padding:12px;gap:12px}
+#recognition .compact-recognition h3{font-size:18px}
+#recognition .compact-recognition .btn{display:block;min-height:29px;text-align:left;white-space:normal;line-height:1.35}
+#recognition .award-pile{width:90px;background:transparent;border:0;padding:0;gap:3px}
+#recognition .award-pile img{width:calc((100% - 6px)/3);height:65px;object-fit:contain;margin:0;box-shadow:none;border:0}
+#recognition .mini-certificate{width:80px}
+#recognition .mini-certificate img{max-height:82px}
+#artDialog[open]{display:flex;flex-direction:column;width:min(1100px,96vw);max-width:96vw;height:94dvh;max-height:94dvh;overflow:hidden}
+#artDialog .modal-head{position:relative;flex:none;padding:10px 16px}
+#artDialog .modal-head h2{font-size:clamp(17px,2.5vw,26px)}
+#artDialog .art-reader{display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden;padding:10px 14px;gap:7px}
+#artCounter{min-width:50px;white-space:nowrap;text-align:center}
+#artViewport{min-height:0;min-width:0;flex:1;overflow:hidden;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;background:#f7f3ff;border-radius:5px;touch-action:pan-y}
+#artImage{display:block;width:100%;height:100%;min-height:0;max-width:100%;max-height:100%;object-fit:contain;background:transparent;border:0}
+#artViewport.is-zoomed{display:block;overflow:auto;touch-action:auto;overscroll-behavior:contain}
+#artViewport.is-zoomed #artImage{width:max(100%,760px);max-width:none;height:auto;max-height:none;margin:auto}
+#artDialog #artCredit{flex:none;margin:0;font-size:12px;line-height:1.4}
+@media(max-width:900px){
+ #recognition .recognition-grid{grid-auto-columns:minmax(265px,1fr)}
+ .hero-editorial-copy{grid-template-columns:minmax(0,1fr) minmax(80px,25%);column-gap:8px}
+}
+@media(max-width:650px){
+ .hero-editorial-copy{display:flex;align-items:stretch;justify-content:center}
+ .hero-ink-accent{width:min(105px,76%);align-self:flex-end;padding:0;margin-top:6px}
+ #recognition .recognition-grid{grid-auto-columns:min(86%,320px)}
+}
+@media(max-width:520px){
+ #artDialog[open]{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0}
+ #artDialog .modal-head{padding:8px 10px}
+ #artDialog .art-reader{padding:7px 8px;gap:6px}
+}
+
+/* V31 — Storybook hero illustration, selected design A. */
+.hero-editorial-copy{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);column-gap:14px}
+.hero-ink-accent{max-width:320px;width:100%;padding:0;margin:0;align-self:center}
+.hero-ink-accent::before{display:none}
+.hero-ink-accent img{width:100%;height:auto;display:block;opacity:1;mix-blend-mode:normal;filter:none}
+@media(max-width:900px){
+ .hero-editorial-copy{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);column-gap:8px}
+}
+@media(max-width:650px){
+ .hero-editorial-copy{display:flex}
+ .hero-ink-accent{width:min(145px,100%);align-self:flex-end;margin-top:7px}
+}
