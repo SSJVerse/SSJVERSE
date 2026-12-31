@@ -450,3 +450,88 @@ body{background:#fff;color:var(--ink);font-size:14px}
 @media(max-width:420px){.shell{padding-inline:15px}.editorial-hero.hero{margin-inline:-15px;min-height:235px}.editorial-hero .hero-visual.hero-single-portrait{min-height:235px}.editorial-hero h1{font-size:38px}.editorial-hero p.lead{font-size:12px}.hero-editorial-copy{padding-right:6px}.ssj-footer{margin-inline:-15px;padding-inline:15px}.editorial-art-card{flex-basis:calc((100% - 12px)/2)}}
 @media(prefers-reduced-motion:reduce){.featured-card{transition:none}}
 
+
+/* V29: flat book details and viewport-sized portfolio reader. */
+.hero-scene,.depth-card,.comic-project,.mini-book-cover,.book-cover-solid,.book-cover-solid:hover,.book-cover-solid img,.openbook,.book-left,.book-right {
+  transform:none!important;transform-style:flat!important;perspective:none!important;will-change:auto;transition:none;
+}
+.mini-book-cover::after,.book-cover-solid::before,.book-cover-solid::after,.openbook::after{display:none!important}
+.book-stage{perspective:none;background:#fff;box-shadow:none;padding:12px;border:1px solid var(--stroke)}
+.openbook{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);min-height:0;box-shadow:none;border-radius:0}
+.book-left{padding:14px;background:#f7f3ff;border-radius:6px}
+.book-cover-solid,.book-cover-solid:hover{width:min(100%,250px);aspect-ratio:auto;filter:none}
+.book-cover-solid img{width:100%!important;height:auto!important;max-height:52dvh;object-fit:contain;filter:none!important}
+.book-right{padding:20px;background:#fff}
+.book-right h3{font-size:clamp(21px,3vw,30px);overflow-wrap:anywhere}
+.book-right p{font-size:14px}
+.book-controls{margin-top:12px}
+.workshop-section .workshop-compact{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr) minmax(0,1fr);gap:12px;padding:12px}
+.workshop-section .workshop-past{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:10px;border:1px solid var(--stroke);border-radius:6px;gap:12px}
+.workshop-section .workshop-cover{height:100%;min-height:125px}
+.workshop-section .event-card{padding:14px;gap:8px;justify-content:center;background:#f7f3ff;border:1px solid #e5dafb}
+.workshop-section .event-card p,.past-copy p{font-size:13px;line-height:1.4}
+.workshop-section .event-card h3,.past-copy h3{font-size:19px}
+.workshop-status{font-weight:700;color:#5930a4}
+.upcoming-workshop ul{margin:0;padding-left:18px;font-size:12px;line-height:1.6}
+.workshop-section .event-card .btn{font-size:12px;min-height:38px;margin-top:4px}
+.achievement-strip{grid-template-columns:repeat(3,minmax(0,1fr))}
+.achievement-strip .award-details-link{color:#5930a4;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.recognition-grid{grid-template-columns:repeat(2,minmax(0,1fr));perspective:none}
+#portfolioReader[open]{display:flex;flex-direction:column;width:min(1100px,96vw);max-width:96vw;height:94dvh;max-height:94dvh;overflow:hidden}
+#portfolioReader .modal-head{position:relative;flex:none;padding:10px 16px}
+#portfolioReader .modal-head h2{font-size:clamp(17px,2.5vw,26px)}
+#readerPublisher{font-size:12px;line-height:1.3}
+#portfolioReader .portfolio-reader{display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden;padding:10px 14px;gap:7px}
+.reader-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:none}
+.reader-controls{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0}
+.reader-controls .arrow{min-height:38px;height:38px;font-size:12px;padding:0 10px}
+#readerCount{white-space:nowrap;min-width:45px;text-align:center}
+.reader-zoom-controls{display:flex;gap:3px;padding:3px;border-radius:6px;background:#f3edff}
+.reader-zoom-controls button{background:transparent;border:1px solid transparent;border-radius:4px;padding:7px 10px;font-size:12px;line-height:1.2;color:#462583;font-weight:600;cursor:pointer;min-height:32px;white-space:nowrap}
+.reader-zoom-controls button[aria-pressed="true"]{background:#5930a4;color:#fff}
+#readerViewport{min-height:0;min-width:0;flex:1;overflow:hidden;display:grid;grid-template: minmax(0,1fr) / minmax(0,1fr);place-items:center;background:#f7f3ff;border-radius:5px;container-type:size;touch-action:pan-y}
+#readerImageFrame{width:100%;height:100%;min-height:0;max-width:100%;margin:0;display:grid;grid-template: minmax(0,1fr) / minmax(0,1fr);place-items:center}
+#readerImage{width:100%;height:100%;min-height:0;max-width:100%;max-height:100%;object-fit:contain;background:transparent;border:0}
+#readerImageFrame.screen-crop{width:min(100cqw,calc(100cqh * 672 / 952));max-width:100%;height:auto;aspect-ratio:672 / 952}
+#readerViewport.is-zoomed{display:block;overflow:auto;touch-action:auto;overscroll-behavior:contain}
+#readerViewport.is-zoomed #readerImageFrame{width:max(100%,760px);max-width:none;height:auto;display:block;margin:auto}
+#readerViewport.is-zoomed #readerImageFrame.screen-crop{aspect-ratio:672 / 952}
+#readerViewport.is-zoomed #readerImage{height:auto;max-height:none}
+#readerViewport[hidden],#readerZoomControls[hidden]{display:none!important}
+#readerSummary{flex:1;overflow:auto;min-height:0;margin:0 auto;width:100%}
+.reader-notes{flex:none}
+#portfolioReader .reader-caption{font-size:13px;line-height:1.35;margin:0}
+#portfolioReader #readerCredit{font-size:11px;line-height:1.3;margin:3px 0 0}
+@media(max-width:800px){
+ .workshop-section .workshop-compact{grid-template-columns:1fr 1fr}
+ .workshop-section .workshop-past{grid-column:auto}
+ .workshop-section .workshop-enquiry{grid-column:1/-1}
+ .workshop-section .workshop-cover{height:150px}
+}
+@media(max-width:520px){
+ .workshop-section .workshop-compact{grid-template-columns:1fr}
+ .workshop-section .workshop-past,.workshop-section .workshop-enquiry{grid-row:auto;grid-column:auto}
+ .workshop-section .workshop-cover{min-height:105px;height:125px}
+ .recognition-grid{grid-template-columns:1fr}
+ .openbook{grid-template-columns:1fr}
+ .book-left{padding:10px}
+ .book-cover-solid,.book-cover-solid:hover{width:min(100%,180px)}
+ .book-cover-solid img{max-height:40dvh}
+ .book-right{padding:14px 8px}
+ #portfolioReader[open]{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0}
+ #portfolioReader .modal-head{padding:8px 10px}
+ #portfolioReader .portfolio-reader{padding:7px 8px;gap:6px}
+ .reader-toolbar{flex-wrap:wrap;justify-content:space-between}
+ .reader-controls{flex:1;justify-content:space-between}
+ .reader-controls .arrow{padding:0 7px;min-height:36px;height:36px}
+ .reader-zoom-controls{margin-left:auto}
+}
+@media(max-height:440px){
+ #portfolioReader .modal-head{padding:5px 10px}
+ #portfolioReader .portfolio-reader{padding:5px 8px;gap:4px}
+ #portfolioReader #readerCredit{font-size:10px}
+}
+
+/* Consistent credit on book cards and in details. */
+.compact-book-copy .book-credit,.book-right .book-credit{color:#594c70;font-size:12px;line-height:1.4}
+.book-right #bookSubtitle[hidden]{display:none!important}
