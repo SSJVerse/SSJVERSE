@@ -1,0 +1,70 @@
+name: SSJVERSE IndexNow
+
+on:
+  workflow_run:
+    workflows: ["pages-build-deployment"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+# No GitHub token permissions, checkout, secrets or third-party actions needed.
+permissions: {}
+
+concurrency:
+  group: ssjverse-indexnow
+  cancel-in-progress: true
+
+jobs:
+  notify:
+    if: >-
+      (github.event_name == 'workflow_run' &&
+       github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.head_branch == 'main' &&
+       github.event.workflow_run.head_repository.full_name == github.repository) ||
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    env:
+      SITE_URL: https://ssjverse.com/
+      INDEXNOW_KEY: d694cff23b434252b4f2d6bc6fc050d1
+    steps:
+      - name: Verify live website and notify IndexNow
+        shell: bash
+        run: |
+          set -euo pipefail
+          key_url="${SITE_URL}${INDEXNOW_KEY}.txt"
+          verified=false
+          for attempt in {1..12}; do
+            if content="$(curl --fail --silent --show-error --max-time 10 "$key_url")" &&
+               [[ "$content" == "$INDEXNOW_KEY" ]]; then
+              verified=true
+              break
+            fi
+            echo "Waiting for the published IndexNow key file (attempt $attempt/12)."
+            if [[ "$attempt" != 12 ]]; then sleep 10; fi
+          done
+          if [[ "$verified" != true ]]; then
+            echo "::error::IndexNow verification file is not available or its content is incorrect."
+            exit 1
+          fi
+
+          # Check the public homepage before sending the canonical URL.
+          curl --fail --silent --show-error --max-time 20 --output /dev/null "$SITE_URL"
+          response="$(mktemp)"
+          trap 'rm -f "$response"' EXIT
+          status="$(curl --silent --show-error --max-time 30 \
+            --output "$response" --write-out '%{http_code}' --get \
+            --data-urlencode "url=$SITE_URL" \
+            --data-urlencode "key=$INDEXNOW_KEY" \
+            --data-urlencode "keyLocation=$key_url" \
+            'https://api.indexnow.org/indexnow')"
+
+          case "$status" in
+            200) echo "IndexNow accepted the URL (HTTP 200)." ;;
+            202) echo "IndexNow received the URL; key verification is pending (HTTP 202)." ;;
+            *)
+              echo "::error::IndexNow returned HTTP $status. Check the key, URL and request limits."
+              exit 1
+              ;;
+          esac
+          echo "IndexNow receipt does not guarantee immediate reindexing."
