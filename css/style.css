@@ -684,3 +684,29 @@ body{background:#fff;color:var(--ink);font-size:14px}
 @media(min-width:701px) and (pointer:fine){
  .share-action{min-height:32px;padding:4px 9px}
 }
+
+/* V45 optional public venue cards */
+.event-locations[hidden]{display:none!important}
+.event-locations{margin-top:14px;padding:14px;border:1px solid #e5dafb;border-radius:8px;background:#f7f3ff}
+.event-locations h3{margin:0 0 10px;color:#452579;font-size:18px}
+.location-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+.location-card{padding:14px;border:1px solid #e5dafb;border-radius:8px;background:#fff;min-width:0}
+.location-card h4{font-size:17px;font-weight:650;margin:0 0 6px;color:#3b2465}
+.location-card p{margin:3px 0;line-height:1.5}
+.location-status{color:#65419e;font-size:12px;font-weight:700}
+.location-venue{font-weight:650;color:#3b2465}
+.location-address{font-size:13px;color:#595165;overflow-wrap:anywhere}
+.location-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.location-actions .location-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:7px 12px;margin:0;font-size:13px;text-decoration:none;white-space:normal;max-width:100%}
+.location-link:focus-visible{outline:3px solid #7548d3;outline-offset:2px}
+
+/* V46 enquiry follow-up preference */
+.followup-options{margin:14px 0;padding:12px;border:1px solid #e5dafb;border-radius:6px;background:#fff;min-width:0;color:var(--ink)}
+.followup-options legend{font-size:14px;font-weight:700;padding:0 5px;color:#5930a4}
+.followup-options label{display:block;font-size:13px;font-weight:600;margin:4px 0}
+.followup-options select,.contact-followup input[type="tel"]{font:inherit;background:#fff;color:var(--ink);border:1px solid #d9c8fb;border-radius:4px;padding:10px;min-height:44px;width:100%;max-width:100%}
+.contact-followup{margin-top:10px}
+.contact-followup[hidden]{display:none!important}
+.contact-followup .fine{margin:5px 0 8px}
+.contact-followup label.followup-consent{display:flex;align-items:flex-start;gap:8px;line-height:1.5;font-weight:500}
+.contact-followup .followup-consent input{width:18px;height:18px;flex:0 0 auto;margin:3px 0 0;accent-color:#7548d3}
