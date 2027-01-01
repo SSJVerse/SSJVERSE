@@ -9,8 +9,9 @@ const books=[
 {title:"SIBS IN ACTION",year:"2024",subtitle:"IT’S Payback Time",description:"Siblings, their schemes and everything that goes on between them.",image:"assets/images/b975ffec3e76.webp",url:"https://amzn.in/d/06QKIjsy"}];
 const art=[{"title": "Memes and Memories", "image": "assets/images/333588a2e9f8.webp", "id": "SSJ-ART-001", "alt": "Green comic collage with a blonde character, speech bubbles and little doodled scenes."}, {"title": "Sweet and Sour", "image": "assets/images/68af16e79c9a.webp", "id": "SSJ-ART-002", "alt": "Blonde character surrounded by clasped hands, hearts, a spider and colourful objects."}, {"title": "Untitled artwork", "image": "assets/images/ae2bf1bd0e45.jpg", "id": "SSJ-ART-003", "alt": "Girl in purple and orange surrounded by exaggerated faces, figures and dark clouds."}, {"title": "Crushes and Crazes", "image": "assets/images/57feb8fa18c2.webp", "id": "SSJ-ART-004", "alt": "Blue collage of cartoon faces, red hearts, an open book and tiny everyday objects."}, {"title": "Curls and Curves", "image": "assets/images/af66faa1c027.jpg", "id": "SSJ-ART-005", "alt": "Girl with a rainbow-framed face and elaborate floral curls, surrounded by small figures."}, {"title": "Peach and Purple", "image": "assets/images/6000b6e1cc7e.webp", "id": "SSJ-ART-006", "alt": "Large purple eye surrounded by purple objects and hands against a peach background."}, {"title": "Elegance and Etiquette", "image": "assets/images/2cd8dc7991d7.jpg", "id": "SSJ-ART-007", "alt": "Grey collage with cartoon faces, red handbag, roast dinner, gloves and a top hat."}, {"title": "Stage and Spotlight", "image": "assets/images/5790fafa8f83.jpg", "id": "SSJ-ART-008", "alt": "Blonde performer under a spotlight before an audience, with stage and script motifs."}, {"title": "Turns and Travels", "image": "assets/images/e912d7dc4bcb.webp", "id": "SSJ-ART-009", "alt": "Airplane windows above small scenes of travellers, luggage and gold stars."}, {"title": "Tall and Talk", "image": "assets/images/74cb23445916.webp", "id": "SSJ-ART-010", "alt": "Pink comic collage with stacked figures, a crowd, clothing and a megaphone."}, {"title": "Business and Blast", "image": "assets/images/3b938aa090c9.webp", "id": "SSJ-ART-011", "alt": "Cartoon figure in blue surrounded by yellow stars, explosive shapes and small objects."}, {"title": "Beauty and Brain", "image": "assets/images/f43612770340.webp", "id": "SSJ-ART-012", "alt": "Two cartoon women facing one another, surrounded by clothing, jewellery and accessories."}, {"title": "Loss and Luck", "image": "assets/images/2f6324f90b34.webp", "id": "SSJ-ART-013", "alt": "Orange collage with expressive figures, a house, a blue car and scattered objects."}, {"title": "Death and Dare", "image": "assets/images/874780482be2.webp", "id": "SSJ-ART-014", "alt": "Lilac comic collage of emotional interactions, tears, broken hearts and expressive faces."}, {"title": "Pride and Pain", "image": "assets/images/421d33545ed8.jpg", "id": "SSJ-ART-015", "alt": "Peach-and-green illustration with a helmeted cartoon figure, grass and symbolic objects."}];
 let bookIndex=0,artIndex=0;
+let catalogue=SSJCatalogue.empty();
 const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function renderBooks(){const b=books[bookIndex];$("bookCover").src=b.image;$("bookCover").alt="Cover of "+b.title;$("bookYear").textContent="Published "+b.year;$("bookTitle").textContent=b.title;$("bookSubtitle").textContent=b.subtitle;$("bookSubtitle").hidden=!b.subtitle;$("bookCredit").textContent=bookCredit;$("bookDescription").textContent=b.description;$("bookLink").href=b.url;$("bookCounter").textContent="Book "+(bookIndex+1)+" of "+books.length;$("bookPrev").disabled=bookIndex===0;$("bookNext").disabled=bookIndex===books.length-1}
+function renderBooks(){const b=books[bookIndex];$("bookCover").src=b.image;$("bookCover").alt="Cover of "+b.title;$("bookYear").textContent="Published "+b.year;$("bookTitle").textContent=b.title;$("bookSubtitle").textContent=b.subtitle;$("bookSubtitle").hidden=!b.subtitle;$("bookCredit").textContent=bookCredit;$("bookDescription").textContent=b.description;$("bookCatalogueStatus").textContent=SSJCatalogue.description(catalogue.products[bookIndex]);$("bookLink").href=b.url;$("bookCounter").textContent="Book "+(bookIndex+1)+" of "+books.length;$("bookPrev").disabled=bookIndex===0;$("bookNext").disabled=bookIndex===books.length-1}
 function turnTo(i){if(i<0||i>=books.length||i===bookIndex)return;bookIndex=i;renderBooks()}
 $("bookPrev").onclick=()=>turnTo(bookIndex-1);$("bookNext").onclick=()=>turnTo(bookIndex+1);
 $("openbook").addEventListener("keydown",e=>{if(e.key==="ArrowRight")turnTo(bookIndex+1);if(e.key==="ArrowLeft")turnTo(bookIndex-1)});
@@ -33,13 +34,13 @@ $("menu").onclick=()=>{const open=$("nav").classList.toggle("open");$("menu").se
 const portfolioSeries=[{"title":"Using AI responsibly","publisher":"Psyche & Cyber · Monthly e-letter","credit":"Comic illustration by Shrinidhi S. J.","pages":[{"image":"assets/images/5625485fa62f.webp","caption":"Chloe faces an essay deadline."},{"image":"assets/images/5d3821080305.webp","caption":"Learning why original thinking matters."},{"image":"assets/images/9aacc00e3727.webp","caption":"Using AI as a brainstorming tool."},{"image":"assets/images/3d5fc23a38fa.webp","caption":"Finding her own creative voice."}]},{"title":"The Rabbit Hole","publisher":"Psyche & Cyber · Issue 17 · Feb–Mar 2026","credit":"Comic illustration by Shrinidhi S. J. · Algorithmic awareness and digital self-regulation.","pages":[{"image":"assets/images/c2490a8cb995.webp","caption":"Liam falls into a rabbit hole of algorithmic recommendations.","screen":true},{"image":"assets/images/dd4f610d4005.webp","caption":"Sam explains the recommendation engine.","screen":true},{"image":"assets/images/be75c52b8427.webp","caption":"Liam breaks the loop and reconnects with offline life.","screen":true},{"image":"assets/images/9831a6d93fdb.webp","caption":"A final message about controlling the algorithm.","screen":true}]},{"title":"The Deepfake Dilemma","publisher":"Psyche & Cyber · Issue 18 · May–June 2026","credit":"Comic designed by Shrinidhi S. J. · Story by Dr. Geetanjali Jha (as credited in the publication).","pages":[{"image":"assets/images/77f06be2a5fe.webp","caption":"Published page 8 · Maya discovers a fake video.","screen":true},{"image":"assets/images/01e5d5b4fe0d.webp","caption":"Published page 9 · Maya and Leo examine the evidence.","screen":true},{"image":"assets/images/e01446f24deb.webp","caption":"Published page 10 · Media literacy and the truth.","screen":true},{"image":"assets/images/7a50cdb4e728.webp","caption":"Published page 11 · Responsible digital citizenship.","screen":true}]},{"title":"Inside the Body","publisher":"Integrative Healthcare Magazine · Issue 3 · 14 November 2026","credit":"Comic created and designed by Shrinidhi S. J. · Portfolio sample, not medical advice.","pages":[{"image":"assets/images/b5ee85a98439.webp","caption":"Understanding Type 2 Diabetes Through Comics · opening page."},{"image":"assets/images/2a2afa7d3cf6.webp","caption":"Illustrated organ characters · continuation."},{"image":"assets/images/7757e079b82e.webp","caption":"Closing page and published credit."}]},{"title":"The Hidden World Beneath Our Feet","publisher":"SankalpTaru · Environmental storytelling","credit":"Illustration by Shrinidhi S. J.","pages":[{"image":"assets/images/8c0d836a2542.webp","caption":"An illustration on the living world beneath our feet and restoring landscapes.","screen":false}]},{"title":"Comic Workshop · Off the Shelf","publisher":"August 2026","credit":"Workshop photo archive · Parent review before public sharing.","pages":[{"image":"assets/images/f3af826fd914.webp","caption":"Off the Shelf comic workshop · photograph 1"},{"image":"assets/images/ad1e0efb1625.webp","caption":"Off the Shelf comic workshop · photograph 2"},{"image":"assets/images/c26f9ffff2ba.webp","caption":"Off the Shelf comic workshop · photograph 3"},{"image":"assets/images/ee002462db03.webp","caption":"Off the Shelf comic workshop · photograph 4"},{"image":"assets/images/8e5cc8e7b78a.webp","caption":"Off the Shelf comic workshop · photograph 5"},{"image":"assets/images/5f414f380e6f.webp","caption":"Off the Shelf comic workshop · photograph 6"}]},{"title":"From Roots to Wings","publisher":"Book illustration · Gurucool Publishing · 2025","credit":"Illustrations by Shrinidhi S. J. for From Roots to Wings: Three Rustic Rules to Nurture Successful Children, authored by Major General Balraj Mehta, SM. Selected from the supplied publication excerpt.","pages":[{"image":"assets/images/6082b3c107a8.jpg","caption":"Village life and childhood"},{"image":"assets/images/42776e2742e4.jpg","caption":"An illustrated family conversation"},{"image":"assets/images/3d22a5385da7.jpg","caption":"Learning and community"},{"image":"assets/images/c1a300c308f3.jpg","caption":"A school and community scene"},{"image":"assets/images/97a0e2a7cdaf.jpg","caption":"A sequence of everyday experiences"},{"image":"assets/images/fdae5aef2854.jpg","caption":"Then and now: visual storytelling"},{"image":"assets/images/1b78f778fc6f.jpg","caption":"School association and community life"}]},{"title":"HE, SHE, “IT” — book illustrations","publisher":"From her own published book · 2025","credit":"Selected illustrations from the supplied book by Shrinidhi S. J. · Gurucool Publishing.","pages":[{"image":"assets/images/fffe1a781456.jpg","caption":"Two characters"},{"image":"assets/images/2e0ace796109.jpg","caption":"Character sketch"},{"image":"assets/images/92dc4f050e3b.jpg","caption":"Character with glasses"},{"image":"assets/images/a6e815bcbcd9.jpg","caption":"Expressive character study"},{"image":"assets/images/f6f405e7408c.jpg","caption":"Long-haired character"},{"image":"assets/images/f34a4ce3b415.jpg","caption":"Selected comic panels"}]},{"title":"Yelling to Connection","publisher":"Additional portfolio samples","credit":"Supplied narrative illustration sample. Publication and production details not specified.","pages":[{"image":"assets/images/28a3f7f3e6d5.webp","caption":"A difficult day and a conversation"},{"image":"assets/images/d9f3c72095cb.webp","caption":"Facing social expectations"},{"image":"assets/images/a8863a5884ff.webp","caption":"Dev’s observations on communication"},{"image":"assets/images/5dd45553c56e.webp","caption":"Comfort and companionship in the rain","credit":"Original supplied image carries an AI-generated content label; retained as supplied."},{"image":"assets/images/8886ed60f885.webp","caption":"A conversation about studying","credit":"Original supplied image carries an AI-generated content label; retained as supplied."}]},{"title":"THE TIME TWIRL","publisher":"Book illustrations · 2026","credit":"Selected character and visual studies for THE TIME TWIRL, by Shrinidhi S. J.","pages":[{"image":"assets/images/a7dbd707bda1.webp","caption":"Expressive group characters"},{"image":"assets/images/3db190ff97e7.webp","caption":"Characters arranged around a circle"},{"image":"assets/images/948fd384db26.webp","caption":"Light, shadow and expression"},{"image":"assets/images/51c2000ec7b6.webp","caption":"Maze and character design"},{"image":"assets/images/d635aeec4adc.webp","caption":"Robot concept study"}]},{"title":"Certificate of Appreciation","publisher":"Gurucool Publishing · 15 June 2025","credit":"Certificate summary supplied by the family; publisher address omitted.","pages":[{"caption":"Certificate of Appreciation · Gurucool Publishing · 15 June 2025","credit":"Text summary of the original certificate supplied by the family; the publisher’s printed address has been omitted.","summary":"Gurucool Publishing\nCertificate of Appreciation\n15 June 2025\n\nPresented to Shrinidhi S. J. in recognition of her original illustration contribution to From Roots to Wings: Three Rustic Rules to Nurture Successful Children, authored by Major General Balraj Mehta, SM."}]},{"title":"THE TIME TWIRL — INKSPIRE feature","publisher":"INKSPIRE Magazine · September 2026 · pp. 16–19","credit":"Published article by Shrinidhi S. J. · INKSPIRE, September 2026. Original supplied magazine pages.","pages":[{"image":"assets/images/4af66e8a1011.webp","caption":"Page 16 · THE TIME TWIRL"},{"image":"assets/images/d0022ceb6e18.webp","caption":"Page 17 · A journey across time"},{"image":"assets/images/35127b4c83d9.webp","caption":"Page 18 · Family, friendship and imagination"},{"image":"assets/images/75ce0dfe7d1a.webp","caption":"Page 19 · More than a time-travel story"}]},{"title":"Photoshop — Certificate of Completion","publisher":"Little Inventors · February 2025","credit":"Original certificate supplied by the family.","pages":[{"image":"assets/images/5372f5ec361e.png","caption":"Photoshop course completion · Little Inventors · February 2025","credit":"Certificate of Completion issued by Little Inventors."}]},{"title":"SIBS IN ACTION — book illustrations","publisher":"Book illustrations · 2024","credit":"Original illustrations by Shrinidhi S. J. · SIBS IN ACTION","pages":[{"image":"assets/images/5ff0840b2853.webp","caption":"Three expressive characters"},{"image":"assets/images/612328d1aff5.webp","caption":"Tyra’s recipe"},{"image":"assets/images/e65cb176c85f.webp","caption":"Gibson Buck"},{"image":"assets/images/c3deb159ccf0.webp","caption":"LA skyscrapers"},{"image":"assets/images/d40447a155d3.webp","caption":"Tyra’s hair"},{"image":"assets/images/553226dd88cd.webp","caption":"An expressive character scene"}]},{"title":"HE, SHE, “IT” — INKSPIRE feature","publisher":"INKSPIRE Magazine · July 2025 · pp. 31–33","credit":"Published feature in INKSPIRE Magazine · July 2025","pages":[{"image":"assets/images/417896978826.webp","caption":"Page 31 · HE, SHE, “IT”","screen":true},{"image":"assets/images/aad16706b0cb.webp","caption":"Page 32 · HE, SHE, “IT”","screen":true},{"image":"assets/images/fd66aacc80b3.webp","caption":"Page 33 · HE, SHE, “IT”","screen":true}]}];
 const features={
 general:{title:"General enquiry",intro:"<p>Send a message to the SSJVERSE team.</p>",fields:[{id:"message",label:"Your message",type:"textarea"}]},
-signed:{title:"Request a signed copy",intro:'<p>A personalised author-signed edition, subject to stock and confirmation by the SSJVERSE team.</p><div class="feature-note"><strong>Courier charges are additional.</strong><p>The team will confirm availability, book price, packaging (if any), and shipping charges based on quantity and delivery destination before requesting payment.</p></div>',fields:[{id:"book",label:"Book",type:"select",options:books.map(b=>b.title)},{id:"quantity",label:"Quantity",type:"number",min:1,max:20,value:1},{id:"country",label:"Destination country",type:"text",value:"India"},{id:"postal",label:"PIN / postal code",type:"text",placeholder:"Delivery postcode"},{id:"message",label:"Personalised message (optional)",type:"textarea",optional:true}]},
+signed:{title:"Signed book quotation request",intro:'<p>Select one or more author-signed books. Availability and all charges will be confirmed by the SSJVERSE team before payment.</p>',fields:[{id:"country",label:"Destination country",type:"text",value:"India"},{id:"postal",label:"PIN / postal code",type:"text",placeholder:"Delivery postcode"},{id:"message",label:"Personalised message (optional)",type:"textarea",optional:true}]},
 workshop:{title:"Creative workshops",intro:'<p>Visual storytelling, comic creation and illustration workshops.</p><div class="calendar-status"><strong>Upcoming workshops</strong>Dates to be announced. No sessions are currently advertised for booking.</div><p>Tell the SSJVERSE studio when and how you would like to participate.</p>',fields:[{id:"topic",label:"Workshop interest",type:"select",options:["Visual storytelling","Comic creation","Illustration","School / group workshop"]},{id:"format",label:"Preferred format",type:"select",options:["Online","In person","Either"]},{id:"month",label:"Preferred month (optional)",type:"month",optional:true},{id:"group",label:"Group size (optional)",type:"number",min:1,max:1000,optional:true},{id:"message",label:"Additional comments (optional)",type:"textarea",optional:true}]},
 commission:{title:"Commission an illustration",intro:'<p>Share a creative brief with the SSJVERSE studio. Scope, timeline, rights and fees must be agreed before work begins.</p>',fields:[{id:"kind",label:"Project type",type:"select",options:["Book illustration","Comic / editorial","Artwork licence","Poster / digital design","Other"]},{id:"count",label:"Approximate illustrations (optional)",type:"number",min:1,max:1000,optional:true},{id:"timeline",label:"Target timeline (optional)",type:"text",optional:true},{id:"message",label:"Project brief",type:"textarea"}]},
 press:{title:"Press, publishers & partnerships",intro:'<div class="media-facts"><strong>Shrinidhi S. J. · Author & illustrator</strong><p>Based in India. Three published books and three consecutive years of youngest-author recognition (2024–2026).</p><p>Illustration work includes contributions to <em>From Roots to Wings</em> and <em>Psyche & Cyber</em>.</p></div><p>Enquiries for interviews, book events, publishing, rights and school invitations. Media assets and permissions are available on request, subject to approval.</p>',fields:[{id:"kind",label:"Enquiry type",type:"select",options:["Press / interview","Publisher / rights","School or book fair invitation","Creative partnership","Other"]},{id:"organisation",label:"Organisation (optional)",type:"text",optional:true},{id:"timeline",label:"Proposed date or timeline (optional)",type:"text",optional:true},{id:"message",label:"Brief / request",type:"textarea"}]},
 digital:{title:"Digital book availability",intro:'<p>Digital availability can help readers in remote locations and overseas. No e-book file is available through this website unless publishing rights and the edition are confirmed.</p><div class="feature-note">This is an enquiry only; no download or payment is offered.</div>',fields:[{id:"book",label:"Book",type:"select",options:books.map(b=>b.title)},{id:"format",label:"Preferred format",type:"select",options:["E-book","Accessible digital edition","Any available digital format"]},{id:"country",label:"Country (optional)",type:"text",optional:true},{id:"message",label:"Additional comments (optional)",type:"textarea",optional:true}]}
 };
-let activeFeature="",exhibitIndex=0,featureVersion=0,featureBusy=false;
+let activeFeature="",exhibitIndex=0,featureVersion=0,featureBusy=false,activeEnquiryRef="";
 const contactFields=[{id:"name",label:"Your name",type:"text"},{id:"email",label:"Your email address",type:"email"}];
 function fieldMarkup(f){const required=f.optional?"":"required",common='id="feature_'+f.id+'" name="'+f.id+'" '+required, label=escapeHTML(f.label);let control;if(f.type==="select")control='<select '+common+'>'+f.options.map(o=>'<option>'+escapeHTML(o)+'</option>').join("")+'</select>';else if(f.type==="textarea")control='<textarea '+common+' maxlength="600" rows="3"></textarea>';else control='<input '+common+' type="'+f.type+'" '+(f.min!==undefined?'min="'+f.min+'" ':'')+(f.max!==undefined?'max="'+f.max+'" ':'')+(f.value!==undefined?'value="'+escapeHTML(f.value)+'" ':'')+(f.placeholder?'placeholder="'+escapeHTML(f.placeholder)+'" ':'')+(f.type==="text"?'maxlength="100"':f.type==="email"?'maxlength="254" autocomplete="email"':'')+'>';return '<label class="'+(f.type==="textarea"?"full":"")+'">'+label+control+'</label>'}
 function syncFollowup(clear=false){
@@ -54,7 +55,57 @@ function whatsappNumber(){
  const normalized=raw.replace(/[\s()-]/g,"");
  return /^\+[1-9][0-9]{7,14}$/.test(normalized)?normalized:"";
 }
+// The enquiry basket holds quantities only, in memory until submission/reload.
+let basketQuantities=books.map(()=>0);
+function basketRead(){
+ const counts=books.map((_,i)=>{const raw=$("basketQty"+i).value.trim();return /^\d+$/.test(raw)&&Number(raw)<=20?Number(raw):null;});
+ return counts.includes(null)?null:counts;
+}
+function catalogueDisplay(){
+ for(let i=0;i<books.length;i++)$("basketProduct"+i).textContent=SSJCatalogue.description(catalogue.products[i]);
+ renderBooks();renderCompactBooks();basketUpdate();
+}
+async function loadCatalogue(){
+ try{
+  const response=await fetch("catalogue.json",{cache:"no-cache"});
+  if(!response.ok)throw Error("Catalogue unavailable.");
+  catalogue=SSJCatalogue.validate(await response.json());
+  $("catalogueNotice").hidden=true;
+ }catch{
+  catalogue=SSJCatalogue.empty();
+  $("catalogueNotice").textContent="Catalogue information is temporarily unavailable. The team will confirm prices and availability.";
+  $("catalogueNotice").hidden=false;
+ }
+ catalogueDisplay();
+}
+function basketUpdate(){
+ const counts=basketRead(),total=counts?counts.reduce((n,v)=>n+v,0):0;
+ if(counts)basketQuantities=counts;
+ $("basketSummary").textContent=counts?total+" "+(total===1?"book":"books")+" selected":"Enter whole quantities from 0 to 20.";
+ const estimate=SSJCatalogue.subtotal(catalogue,counts);
+ const blocked=counts&&counts.some((n,i)=>n>0&&catalogue.products[i].availability==="unavailable");
+ $("basketEstimate").textContent=blocked?"Remove currently unavailable books before requesting your quote.":!counts||!total?"":estimate===null?"Book subtotal to be confirmed":"Indicative book subtotal: "+SSJCatalogue.money(estimate)+" (excludes packaging and shipping)";
+ const savedCount=basketQuantities.reduce((n,v)=>n+v,0);
+ $("basketOpen").textContent="Book enquiry basket ("+savedCount+")";
+}
+function basketDisplay(active,bookChoice){
+ $("bookBasket").hidden=!active;$("bookBasket").disabled=!active;
+ if(!active)return;
+ if(Number.isInteger(bookChoice)&&books[bookChoice]&&catalogue.products[bookChoice].availability!=="unavailable"&&basketQuantities[bookChoice]===0)basketQuantities[bookChoice]=1;
+ basketQuantities.forEach((n,i)=>{$("basketQty"+i).value=String(n)});
+ basketUpdate();
+}
+function basketReset(){basketQuantities=books.map(()=>0);basketDisplay(true);}
+$("bookBasket").addEventListener("input",basketUpdate);
+$("basketClear").addEventListener("click",basketReset);
 function validateFollowup(){
+ if(activeFeature==="signed"){
+  const counts=basketRead();
+  if(!counts||!counts.some(n=>n>0)){featureStatus("Choose your books","Select at least one book, with a whole quantity from 0 to 20 for each title.");$("basketQty0").focus();return false;}
+  const blocked=counts.findIndex((n,i)=>n>0&&catalogue.products[i].availability==="unavailable");
+  if(blocked!==-1){featureStatus("Check availability","Remove currently unavailable titles from your basket, or contact us separately to enquire about availability.");$("basketQty"+blocked).focus();return false;}
+ }
+
  if($("featureContactPreference").value==="whatsapp"){
   if(!whatsappNumber()){
    featureStatus("Check your WhatsApp number","Enter the country code with + and your mobile number, for example +91 followed by ten digits.");
@@ -71,8 +122,14 @@ function validateFollowup(){
  }
  return true;
 }
-function openFeature(key,bookChoice){if(key==="faq"){openDialog($("faqDialog"));return}if(key==="exhibition"){exhibitIndex=0;renderExhibit();openDialog($("exhibitionDialog"));return}const f=features[key];if(!f)return;activeFeature=key;featureVersion++;$("featureForm").hidden=false;$("featureSubmit").disabled=featureBusy;$("featureSubmit").textContent=featureBusy?"Sending…":"Send enquiry";$("featureBotcheck").checked=false;$("deliveryNotice").hidden=key!=="signed";$("featureTitle").textContent=f.title;$("featureIntro").innerHTML=f.intro;$("featureFields").innerHTML=[...contactFields,...f.fields].map(fieldMarkup).join("");$("featureContactPreference").value="email";syncFollowup(true);$("featureOutput").hidden=true;if(bookChoice!==undefined&&$("feature_book"))$("feature_book").value=books[bookChoice].title;openDialog($("featureDialog"))}
+function openFeature(key,bookChoice){if(key==="faq"){openDialog($("faqDialog"));return}if(key==="exhibition"){exhibitIndex=0;renderExhibit();openDialog($("exhibitionDialog"));return}const f=features[key];if(!f)return;activeFeature=key;featureVersion++;activeEnquiryRef="";$("featureForm").hidden=false;$("featureSubmit").disabled=featureBusy;$("featureSubmit").textContent=featureBusy?"Sending…":"Send enquiry";$("featureBotcheck").checked=false;$("deliveryNotice").hidden=key!=="signed";$("featureTitle").textContent=f.title;$("featureIntro").innerHTML=f.intro;$("featureFields").innerHTML=[...contactFields,...f.fields].map(fieldMarkup).join("");$("featureContactPreference").value="email";syncFollowup(true);$("featureOutput").hidden=true;basketDisplay(key==="signed",bookChoice);if(books[bookChoice]&&$("feature_book"))$("feature_book").value=books[bookChoice].title;openDialog($("featureDialog"))}
 const enquiryKey="d2879146-0be3-4bca-8dac-e11405320aa2";
+function newEnquiryReference(){
+ const parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
+ const get=k=>parts.find(p=>p.type===k).value;
+ const suffix=Array.from(crypto.getRandomValues(new Uint8Array(6)),n=>n.toString(16).padStart(2,"0")).join("").toUpperCase();
+ return "SSJ-ENQ-"+get("year")+get("month")+get("day")+"-"+suffix;
+}
 function enquiryPayload(){
  const f=features[activeFeature];
  const payload={access_key:enquiryKey,subject:"New Enquiry – SSJVERSE | "+f.title,from_name:"SSJVERSE",enquiry_type:f.title};
@@ -82,7 +139,17 @@ function enquiryPayload(){
  }
  payload.preferred_contact=$("featureContactPreference").value==="whatsapp"?"WhatsApp":"Email";
  if(payload.preferred_contact==="WhatsApp"&&whatsappNumber()&&$("featureWhatsAppConsent").checked){payload.whatsapp_number=whatsappNumber();payload.whatsapp_enquiry_consent="Yes — enquiry and related order updates only";}
- if(activeFeature==="signed")payload.request_note="Quote required: confirm availability, book price, packaging, delivery service and total before requesting payment or full delivery address.";
+ if(activeFeature==="signed"){
+  const counts=basketRead();
+  if(!counts||!counts.some(n=>n>0))throw new Error("Select at least one book.");
+  payload.book_selection=books.map((b,i)=>counts[i]?b.title+" × "+counts[i]:null).filter(Boolean).join("\n");
+  payload.total_quantity=counts.reduce((n,v)=>n+v,0);
+  payload.edition="Author-signed copies";
+  payload.catalogue_selection=books.map((b,i)=>counts[i]?catalogue.products[i].sku+" | "+b.title+" | "+SSJCatalogue.description(catalogue.products[i]):null).filter(Boolean).join("\n");
+  const estimate=SSJCatalogue.subtotal(catalogue,counts);
+  payload.indicative_book_subtotal=estimate===null?"To be confirmed":SSJCatalogue.money(estimate)+" (book prices only; not a confirmed quote)";
+  payload.request_note="Quote required: confirm availability, book price, packaging, delivery service and total before requesting payment or full delivery address.";
+ }
  if($("featureBotcheck").checked)payload.botcheck="on";
  return payload;
 }
@@ -94,7 +161,15 @@ function featureStatus(title,message){
 async function sendEnquiry(){
  if(featureBusy||!features[activeFeature]||!$("featureForm").reportValidity())return;
  if($("featureBotcheck").checked||!validateFollowup())return;
- const version=featureVersion,payload=enquiryPayload(),controller=new AbortController();
+ const version=featureVersion;
+ let payload;
+ try{
+  payload=enquiryPayload();
+  if(!activeEnquiryRef)activeEnquiryRef=newEnquiryReference();
+  payload.enquiry_reference=activeEnquiryRef;
+  payload.subject+=" | "+activeEnquiryRef;
+ }catch(error){featureStatus("Unable to prepare your enquiry","Please try again or email contact@ssjverse.com directly.");return;}
+ const controller=new AbortController();
  featureBusy=true;$("featureSubmit").disabled=true;$("featureSubmit").textContent="Sending…";
  $("featureOutput").hidden=true;
  const timeout=setTimeout(()=>controller.abort(),20000);
@@ -103,13 +178,13 @@ async function sendEnquiry(){
   const result=await response.json();
   if(!response.ok||result.success!==true)throw new Error("Submission not confirmed");
   if(version===featureVersion){
-   $("featureForm").reset();$("featureForm").hidden=true;
-   featureStatus("Thank you for reaching out!",payload.preferred_contact==="WhatsApp"?"Your enquiry has been submitted. The SSJVERSE team will review it and contact you on WhatsApp or by email if needed. This is not an order or payment confirmation.":"Your enquiry has been submitted. The SSJVERSE team will review it and reply by email. This is not an order or payment confirmation.");
+   $("featureForm").reset();if(activeFeature==="signed")basketReset();$("featureForm").hidden=true;
+   featureStatus("Thank you for reaching out!",(payload.preferred_contact==="WhatsApp"?"Your enquiry has been submitted. The SSJVERSE team will review it and contact you on WhatsApp or by email if needed.":"Your enquiry has been submitted. The SSJVERSE team will review it and reply by email.")+" Your enquiry reference: "+payload.enquiry_reference+". Please keep this reference for follow-up. This is not an order or payment confirmation.");
    if($("featureDialog").open)$("featureOutput").focus();
   }
  }catch(error){
   if(version===featureVersion){
-   featureStatus("We couldn't confirm your enquiry","Please check your connection and try again, or email contact@ssjverse.com directly. If the first attempt succeeded, a retry may send a duplicate.");
+   featureStatus("We couldn't confirm your enquiry","Please check your connection and try again, or email contact@ssjverse.com directly. If the first attempt succeeded, a retry may send a duplicate. Your enquiry reference for this attempt: "+payload.enquiry_reference+". Retrying in this form uses the same reference.");
    if($("featureDialog").open)$("featureOutput").focus();
   }
  }finally{
@@ -150,7 +225,7 @@ window.addEventListener("resize",()=>{updateShelfControls("illustrationTrack");u
 }
 $("compactBooks").addEventListener("error",e=>{const img=e.target;if(!img.dataset||!img.dataset.coverFallback)return;const fallback=img.dataset.coverFallback;delete img.dataset.coverFallback;img.src=fallback;},true);
 function renderCompactBooks(){
-$("compactBooks").innerHTML=books.map((b,i)=>'<button class="compact-book-card" data-book-detail="'+i+'" aria-label="Explore '+escapeHTML(b.title)+'"><span class="mini-book-cover"><img loading="lazy" src="'+previewImage(b.image)+'" data-cover-fallback="'+b.image+'" alt="Cover of '+escapeHTML(b.title)+'"></span><span class="compact-book-copy"><small>'+escapeHTML(b.year)+'</small><strong>'+escapeHTML(b.title)+'</strong>'+(b.subtitle?'<span class="book-subtitle">'+escapeHTML(b.subtitle)+'</span>':'')+'<span class="book-credit">'+escapeHTML(bookCredit)+'</span><span class="book-card-description">'+escapeHTML(b.description)+'</span><span class="compact-link">View details →</span></span></button>').join("");
+$("compactBooks").innerHTML=books.map((b,i)=>'<button class="compact-book-card" data-book-detail="'+i+'" aria-label="Explore '+escapeHTML(b.title)+'"><span class="mini-book-cover"><img loading="lazy" src="'+previewImage(b.image)+'" data-cover-fallback="'+b.image+'" alt="Cover of '+escapeHTML(b.title)+'"></span><span class="compact-book-copy"><small>'+escapeHTML(b.year)+'</small><strong>'+escapeHTML(b.title)+'</strong>'+(b.subtitle?'<span class="book-subtitle">'+escapeHTML(b.subtitle)+'</span>':'')+'<span class="book-credit">'+escapeHTML(bookCredit)+'</span><span class="catalogue-card-status">'+escapeHTML(SSJCatalogue.description(catalogue.products[i]))+'</span><span class="book-card-description">'+escapeHTML(b.description)+'</span><span class="compact-link">View details →</span></span></button>').join("");
 }
 function openShelf(i){if(!books[i])return;bookIndex=i;renderBooks();openDialog($("bookshelfDialog"))}
 function renderPortfolio(){$("comicCollection").innerHTML=portfolioSeries.slice(0,5).map((item,i)=>compactProject(item,i)).join("");$("workshopCover").src=previewImage(portfolioSeries[5].pages[0].image)}
@@ -187,4 +262,4 @@ document.addEventListener("dragstart",e=>{if(e.target.closest("img[data-artwork]
 function renderEditorialHome(){
  $("artGalleryTrack").innerHTML=art.map((item,i)=>'<button class="editorial-art-card" type="button" data-art="'+i+'" aria-label="View '+escapeHTML(item.title)+'"><img loading="lazy" data-artwork draggable="false" src="'+previewImage(item.image)+'" alt="'+escapeHTML(item.alt)+'"><span>'+escapeHTML(item.title)+'</span></button>').join("");
 }
-renderBooks();renderCompactBooks();renderEditorialHome();switchArchive("art");renderPortfolio();renderIllustrationProjects();renderRecognition();initShelves();
+renderBooks();renderCompactBooks();renderEditorialHome();switchArchive("art");renderPortfolio();renderIllustrationProjects();renderRecognition();initShelves();loadCatalogue();

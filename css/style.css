@@ -710,3 +710,24 @@ body{background:#fff;color:var(--ink);font-size:14px}
 .contact-followup .fine{margin:5px 0 8px}
 .contact-followup label.followup-consent{display:flex;align-items:flex-start;gap:8px;line-height:1.5;font-weight:500}
 .contact-followup .followup-consent input{width:18px;height:18px;flex:0 0 auto;margin:3px 0 0;accent-color:#7548d3}
+
+/* V50: multi-book quotation basket */
+.book-section-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px}
+.book-basket{min-width:0;margin:14px 0;padding:13px 14px 9px;border:1px solid #ded1f5;border-radius:8px;background:#faf8ff;color:var(--ink)}
+.book-basket legend{font-weight:700;padding:0 5px;color:var(--ink)}
+.basket-list{display:grid;gap:2px}
+.basket-line{display:grid;grid-template-columns:48px minmax(0,1fr) 83px;gap:11px;align-items:center;padding:9px 0;border-bottom:1px solid #e8def7}
+.basket-line img{width:48px;height:66px;object-fit:contain;background:#fff;border-radius:3px}
+.basket-line label{display:flex;flex-direction:column;gap:3px;font-size:13px;overflow-wrap:anywhere}
+.basket-line label span{font-size:12px;font-weight:400}
+.basket-line input{width:100%;min-width:0;font:inherit;color:var(--ink);background:#fff;border:1px solid #cbb8ef;border-radius:4px;padding:9px;min-height:44px}
+.basket-summary{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0}
+.basket-summary p{font-weight:700;font-size:14px;margin:0}.basket-summary button{min-height:44px}
+.book-basket[hidden]{display:none!important}
+@media(max-width:540px){.book-section-actions{justify-content:flex-start}.basket-line{grid-template-columns:40px minmax(0,1fr) 67px;gap:8px}.basket-line img{width:40px;height:56px}.book-basket{padding:9px}.basket-line input{padding:6px}}
+
+/* V52 catalogue and indicative price */
+.catalogue-detail,.catalogue-card-status{color:var(--ink);font-size:.83rem;font-weight:650}
+.catalogue-detail{margin:8px 0}.catalogue-card-status{display:block;padding:4px 0}
+.basket-line .basket-product-status{font-weight:600;font-size:12px;color:var(--ink)}
+.catalogue-estimate{font-weight:650;font-size:13px;color:var(--ink);margin:0 0 8px;overflow-wrap:anywhere}

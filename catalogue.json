@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "currency": "INR",
+  "products": [
+    {"sku": "SSJ-BK-001", "pricePaise": null, "availability": "on_request"},
+    {"sku": "SSJ-BK-002", "pricePaise": null, "availability": "on_request"},
+    {"sku": "SSJ-BK-003", "pricePaise": null, "availability": "on_request"}
+  ]
+}
