@@ -731,3 +731,230 @@ body{background:#fff;color:var(--ink);font-size:14px}
 .catalogue-detail{margin:8px 0}.catalogue-card-status{display:block;padding:4px 0}
 .basket-line .basket-product-status{font-weight:600;font-size:12px;color:var(--ink)}
 .catalogue-estimate{font-weight:650;font-size:13px;color:var(--ink);margin:0 0 8px;overflow-wrap:anywhere}
+
+
+
+/* V54 – Compact book chooser and personalised artwork studio */
+#featureDialog{width:min(880px,94vw)}
+.basket-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.basket-line{grid-template-columns:36px minmax(0,1fr);gap:5px 7px;padding:8px;border:1px solid #e5daf5;border-radius:7px;background:#fff;align-items:start}
+.basket-line img{width:36px;height:48px;grid-row:1/3}
+.basket-line label{min-width:0;line-height:1.25}
+.basket-line label strong{font-size:12px}
+.basket-line .basket-product-status{font-size:11px;font-weight:400;line-height:1.25}
+.basket-line input{grid-column:2;min-height:36px;padding:5px 8px}
+.basket-line .basket-qty-label{font-size:11px}
+.basket-instruction{margin:0 0 7px}
+.book-basket{padding:8px 10px;margin:9px 0}
+.basket-summary{padding:3px 0}.basket-summary button{min-height:32px}
+.art-gallery-actions{display:flex;flex-wrap:wrap;gap:8px}
+#canvasStudio{width:min(910px,94vw)}
+.canvas-studio-layout{display:grid;grid-template-columns:1.12fr 1fr;align-items:start;gap:22px}
+.canvas-preview-area{min-width:0;text-align:center;padding:10px;background:#f4f0fa;border:1px solid #e4daef;border-radius:8px}
+#artSample{display:block;width:100%;height:auto;background:#fff;box-shadow:0 3px 15px #38245b20}
+.canvas-preview-area p{margin:8px 0 0}
+.canvas-controls{min-width:0;display:grid;gap:7px}
+.canvas-controls h3{margin:0 0 5px;font:600 23px var(--serif)}
+.canvas-controls>label,.canvas-palette legend{font-size:13px;font-weight:650;color:var(--ink)}
+.canvas-controls textarea,.canvas-controls select{width:100%;padding:8px;border:1px solid #d9c8f5;border-radius:5px;font:inherit;background:#fff;color:var(--ink)}
+.canvas-palette{display:flex;gap:12px;justify-content:space-between;border:1px solid #e5daf5;border-radius:6px;padding:8px;margin:3px 0}
+.canvas-palette label{display:grid;gap:4px;font-size:11px;text-align:center}
+.canvas-palette input{height:37px;width:54px;padding:2px;border:1px solid #d9c8f5;border-radius:4px;background:#fff;cursor:pointer}
+.canvas-studio-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:5px}
+.canvas-studio-actions .btn{font-size:12px}
+.canvas-controls .fine{margin:0}
+@media(max-width:620px){
+ .basket-list{grid-template-columns:1fr;gap:3px}
+ .basket-line{grid-template-columns:28px minmax(0,1fr) 60px;align-items:center;padding:4px 6px;gap:7px}
+ .basket-line img{width:28px;height:36px;grid-row:auto}
+ .basket-line input{grid-column:3;min-height:36px}
+ .basket-line .basket-qty-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .basket-line label{gap:2px}
+ .canvas-studio-layout{grid-template-columns:1fr;gap:12px}
+ .canvas-preview-area{max-width:320px;margin:0 auto;width:100%}
+ .art-gallery-actions{justify-content:flex-start}
+}
+#upcomingWorkshopLink[hidden],#destinationLookup[hidden]{display:none!important}
+
+/* V55 – book-detail navigation remains visible while scrolling */
+#bookshelfDialog{width:min(880px,94vw)}
+#bookshelfDialog .book-modal-head{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:10px;padding:10px 15px}
+#bookshelfDialog .book-modal-head h2{font-size:clamp(19px,2.4vw,28px);margin:0}
+#bookshelfDialog .book-controls{display:flex;justify-content:center;align-items:center;gap:8px;margin:0}
+#bookshelfDialog .book-controls .arrow{min-height:34px;padding:6px 10px;font-size:12px;white-space:nowrap}
+#bookshelfDialog .book-controls .page-num{font-size:12px;white-space:nowrap}
+#bookshelfDialog .book-modal-head .close{justify-self:end}
+#bookshelfDialog .modal-body{padding:12px}
+#bookshelfDialog .book-stage{padding:8px}
+#bookshelfDialog .book-left{padding:8px}
+#bookshelfDialog .book-cover-solid{width:min(100%,220px)}
+#bookshelfDialog .book-cover-solid img{max-height:45dvh}
+#bookshelfDialog .book-right{padding:12px 16px}
+#bookshelfDialog .book-right h3{margin:7px 0}
+#bookshelfDialog .book-right p{margin:8px 0;line-height:1.45}
+.retailer-links{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 4px}
+.retailer-links .btn{min-height:36px;font-size:13px}
+@media(max-width:620px){
+ #bookshelfDialog .book-modal-head{grid-template-columns:minmax(0,1fr) auto;padding:8px 10px;gap:6px}
+ #bookshelfDialog .book-modal-head .close{grid-column:2;grid-row:1}
+ #bookshelfDialog .book-controls{grid-column:1/-1;grid-row:2;justify-content:space-between}
+ #bookshelfDialog .book-cover-solid img{max-height:32dvh}
+ #bookshelfDialog .book-right{padding:10px 6px}
+}
+
+
+/* V56: a calm, always-readable workshop announcement and expandable biography */
+.workshop-alert{display:flex;align-items:center;gap:14px;padding:15px 20px;margin:14px 0 0;border-radius:8px;background:#462583;color:#fff;box-shadow:0 5px 14px #46258318;}
+.workshop-alert-marker{display:grid;place-items:center;width:35px;height:35px;flex:0 0 35px;border-radius:50%;background:#ffffff22;color:#fff;font-size:19px;animation:workshop-glow 2.5s ease-in-out infinite;}
+@keyframes workshop-glow{0%,100%{box-shadow:0 0 0 0 #e2d1ff00}50%{box-shadow:0 0 0 5px #e2d1ff55}}
+.workshop-alert-copy{display:flex;flex:1;min-width:0;align-items:baseline;flex-wrap:wrap;column-gap:15px;row-gap:2px;}
+.workshop-alert-copy strong{font-size:15px;line-height:1.35;color:#fff;}
+.workshop-alert-copy span{font-size:13px;line-height:1.45;color:#f4edff;overflow-wrap:anywhere;}
+.workshop-alert-link{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border:1px solid #ffffff88;border-radius:5px;background:#ffffff13;color:#fff;font-size:13px;font-weight:700;white-space:nowrap;}
+.workshop-alert-link:hover{background:#fff;color:#462583;}
+.hero-more{margin-top:12px;font-style:normal;}
+.hero-more summary{display:list-item;width:fit-content;max-width:100%;cursor:pointer;color:#5930a4;font:700 14px/1.5 system-ui,sans-serif;}
+.hero-more summary:hover{text-decoration:underline;}
+.hero-more summary:focus-visible{outline:3px solid #b49aef;outline-offset:4px;}
+.hero-more .bio-collapse,.hero-more[open] .bio-expand{display:none;}
+.hero-more[open] .bio-collapse{display:inline;}
+.hero-full-bio{margin-top:13px;font-family:var(--serif);font-style:italic;}
+@media(max-width:650px){.workshop-alert{padding:12px;gap:10px;flex-wrap:wrap;}.workshop-alert-copy{display:block;flex-basis:calc(100% - 55px);}.workshop-alert-copy span{display:block;margin-top:3px;}.workshop-alert-link{margin-left:45px;}}
+@media(prefers-reduced-motion:reduce){.workshop-alert-marker{animation:none;}}
+
+
+/* V57 hand-painted canvas collection and attendee offer */
+.workshop-alert-copy .workshop-offer{display:inline-block;font-weight:750;color:#fff;background:#ffffff22;border-radius:4px;padding:3px 8px;font-size:13px;}
+.workshop-discount-note{font-size:13px;color:#5930a4;font-weight:700;}
+.basket-workshop-offer{background:#f5efff;padding:10px 13px;border-radius:6px;border:1px solid #e2d4f6;margin:8px 0;}
+.basket-workshop-offer label{display:flex;align-items:flex-start;gap:8px;font-weight:650;color:#462583;cursor:pointer}
+.basket-workshop-offer input{width:18px;height:18px;accent-color:#7548d3;flex:none;margin-top:4px}
+.basket-workshop-offer .fine{margin:4px 0 0}
+#canvasStudio{width:min(1080px,95vw);max-width:95vw}
+.canvas-studio-layout{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px}
+.canvas-examples h3{font:600 21px var(--serif);margin:0 0 4px}
+.canvas-examples .fine{margin:0 0 12px}
+.canvas-sample-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;}
+.canvas-example{display:grid;text-align:left;background:#fff;border:1px solid #dfd5ef;border-radius:7px;overflow:hidden;padding:5px;gap:3px;min-width:0;transition:border-color .15s}
+.canvas-example img{width:100%;aspect-ratio:1;object-fit:contain;background:#151515;border-radius:3px;filter:brightness(1.045) contrast(1.04) saturate(1.04)}
+.canvas-example span{font-size:11px;color:#382b50;padding:3px;line-height:1.3;}
+.canvas-example[aria-pressed=true]{border:2px solid #7548d3;background:#eee7ff;box-shadow:0 0 0 1px #7548d3}
+.canvas-selected{background:#f5efff;padding:9px;border-radius:5px;color:#462583;font-size:13px;margin:0 0 6px}
+.canvas-controls input[type=text]{width:100%;padding:9px;border:1px solid #d9c8f5;border-radius:5px;font:inherit;background:#fff;color:var(--ink);}
+.canvas-controls .btn{margin-top:8px;white-space:normal}
+@media(max-width:720px){.canvas-studio-layout{grid-template-columns:1fr}.canvas-sample-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.canvas-example{padding:3px}.canvas-example span{font-size:10px}.workshop-alert-copy .workshop-offer{margin-top:5px}}
+
+
+/* V58: separate scrolling strip below the portrait/introduction, with user-controlled motion. */
+.editorial-hero p.lead{font:italic 500 clamp(21px,2.2vw,31px)/1.35 Georgia,"Times New Roman",serif;color:#593787;letter-spacing:-.025em;max-width:38ch;margin:5px 0 15px}
+.workshop-ticker{margin:14px 0 18px;padding:10px 15px;gap:11px;background:#462583;border-radius:5px;box-shadow:none;display:flex;align-items:center;overflow:hidden}
+.workshop-ticker-label{font:700 13px/1.4 system-ui,sans-serif;color:#fff;white-space:nowrap}
+.workshop-ticker-window{overflow:hidden;min-width:0;flex:1;mask-image:linear-gradient(90deg,transparent,#000 2%,#000 98%,transparent)}
+.workshop-ticker-track{display:flex;width:max-content;align-items:center;animation:workshop-ticker-scroll 35s linear infinite;will-change:transform}
+.workshop-ticker-track span{display:inline-block;white-space:nowrap;font:600 13px/1.6 system-ui,sans-serif;padding:0 32px 0 10px;color:#fff}
+@keyframes workshop-ticker-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.workshop-ticker.is-paused .workshop-ticker-track,.workshop-ticker:hover .workshop-ticker-track,.workshop-ticker:focus-within .workshop-ticker-track{animation-play-state:paused}
+.workshop-ticker-pause{border:1px solid #ffffff77;background:transparent;color:#fff;border-radius:4px;min-width:30px;height:32px;font-size:14px}
+.workshop-ticker .workshop-alert-link{padding:5px 10px}
+.workshop-ticker .workshop-alert-marker{width:27px;height:27px;flex-basis:27px;font-size:16px}
+#workshopSessions{width:min(920px,94vw);max-width:94vw}
+.workshop-sessions-body{display:grid;gap:14px;padding:20px 24px}
+.workshop-session-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.workshop-session-card{display:flex;flex-direction:column;gap:7px;border:1px solid #e0d5f0;border-radius:8px;padding:16px;background:#fff}
+.workshop-session-card h3{margin:0;color:#462583;font:700 23px/1.25 Georgia,serif}
+.workshop-session-card p{margin:0}
+.workshop-mode{font-size:12px;font-weight:750;color:#7548d3;text-transform:uppercase;letter-spacing:.04em}
+.workshop-session-date,.workshop-venue{font-weight:650}
+.workshop-session-fee{font-size:19px;font-weight:750;color:#462583}
+.workshop-session-actions{display:flex;flex-wrap:wrap;gap:6px;margin:3px 0}
+.workshop-session-actions .btn{font-size:12px;padding:6px 10px}
+.workshop-enroll{margin-top:auto;align-self:flex-start}
+.workshop-enroll:disabled{opacity:.55;cursor:not-allowed}
+.workshop-demo-notice{padding:9px 12px;margin:0;background:#fff5d5;border:1px solid #e7cb87;border-radius:5px;color:#6b4c12;font-weight:650;font-size:13px}
+.workshop-session-offer{background:#f5efff;border-left:4px solid #7548d3;padding:12px 15px;border-radius:4px;color:#462583}
+.workshop-session-offer p{margin:3px 0 0;font-size:14px}
+.workshop-process-title{margin:0;color:#462583;font-size:16px}
+.workshop-process{margin:0;padding-left:23px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:26px;row-gap:5px;font-size:13px}
+#workshopEmpty h3{margin:0;font:700 23px Georgia,serif;color:#462583}
+#workshopEmpty p{margin:7px 0 10px}
+@media(max-width:660px){.editorial-hero p.lead{font-size:23px}.workshop-ticker{gap:8px;padding:9px;flex-wrap:wrap}.workshop-ticker-window{order:3;flex:1 0 100%;min-width:100%}.workshop-ticker-label{flex:1}.workshop-ticker .workshop-alert-link{margin-left:0}.workshop-session-list,.workshop-process{grid-template-columns:1fr}.workshop-sessions-body{padding:14px}.workshop-session-card{padding:13px}}
+@media(prefers-reduced-motion:reduce){.workshop-ticker-window{overflow-x:auto;mask-image:none}.workshop-ticker-track{animation:none;will-change:auto}.workshop-ticker-track #workshopAlertDuplicate{display:none}.workshop-ticker-pause{display:none}}
+
+
+/* V59 — the new SSJVERSE logo and upcoming creative projects. */
+.header-inner{min-height:91px}
+.logo.new-brand-logo{width:100px;height:85px;position:relative;overflow:hidden;display:block;flex:0 0 100px}
+.logo.new-brand-logo img{position:absolute;width:220px;height:220px;max-width:none;left:-73px;top:-91px;filter:url(#ssjverse-violet-logo)}
+html{scroll-padding-top:101px}
+.upcoming-project-card{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:6px;padding:16px 18px;min-width:0;min-height:155px;background:#f7f3ff;border:1px solid #e5dafb;border-radius:7px;color:var(--ink);box-shadow:0 2px 7px #261c3e08}
+.upcoming-project-card h3{font:600 20px/1.2 var(--serif);margin:0}
+.upcoming-project-card p{font-size:13px;line-height:1.4;font-weight:700;color:#5930a4;margin:0}
+.portfolio-shelves .upcoming-illustration{flex:0 0 calc((100% - 20px)/3);width:auto;min-height:132px;scroll-snap-align:start}
+@media(min-width:1080px){.compact-book-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.compact-book-card,.compact-book-card:nth-child(2),.compact-book-card:nth-child(3){gap:10px;padding:10px}.compact-book-card .mini-book-cover{width:65px}.compact-book-card .mini-book-cover img{height:105px}}
+@media(min-width:721px) and (max-width:1079px){.compact-book-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.header-inner{min-height:79px}.logo.new-brand-logo{width:90px;height:75px;flex-basis:90px}.logo.new-brand-logo img{width:198px;height:198px;left:-66px;top:-82px}html{scroll-padding-top:89px}.upcoming-book{min-height:100px}.portfolio-shelves .upcoming-illustration{flex-basis:min(79vw,300px)}}
+
+/* V60 — consistent shelf dimensions, distinct workshop routes, tighter logo lettering. */
+:root{--uniform-card-height:190px;--uniform-card-gap:12px;--uniform-card-width:calc((100% - 36px)/4)}
+#compactBooks{gap:var(--uniform-card-gap);grid-template-columns:repeat(4,minmax(0,1fr))}
+#compactBooks>.compact-book-card,#compactBooks>.upcoming-project-card,
+#illustrationTrack .compact-project,#illustrationTrack .upcoming-project-card,
+#comicCollection .compact-project,#workshopTrack>article{
+ box-sizing:border-box;height:var(--uniform-card-height);min-height:var(--uniform-card-height);max-height:var(--uniform-card-height);
+ border-radius:7px;
+}
+#illustrationTrack,#comicCollection{gap:var(--uniform-card-gap);padding-inline:0;scroll-padding-inline:0}
+#illustrationTrack .compact-project,#illustrationTrack .upcoming-project-card,#comicCollection .compact-project{flex:0 0 var(--uniform-card-width);width:var(--uniform-card-width);min-width:0}
+#illustrationTrack .project-thumb,#comicCollection .project-thumb{width:65px;flex:0 0 65px;height:105px}
+#illustrationTrack .project-label strong,#comicCollection .project-label strong{font:700 17px/1.18 var(--serif);overflow-wrap:anywhere}
+#illustrationTrack .project-label small,#comicCollection .project-label small{font-size:11px;line-height:1.35}
+#workshops #workshopTrack{gap:var(--uniform-card-gap);padding-inline:0;grid-auto-columns:var(--uniform-card-width)}
+#workshops #workshopTrack>article{min-width:0;overflow-wrap:anywhere}
+.logo.new-brand-logo .logo-main{clip-path:polygon(0 0,100% 0,100% 66%,65% 66%,65% 100%,0 100%)}
+.logo.new-brand-logo .logo-more{clip-path:inset(66% 19% 25% 65%);transform:translateY(-4px)}
+.workshop-route-choice{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:14px 16px;border:1px solid #ded2f2;border-radius:7px;background:#f7f3ff}
+.workshop-route-choice h3,.announced-sessions-title{font:700 20px/1.2 var(--serif);color:#462583;margin:0}
+.workshop-route-choice p{margin:5px 0 0;font-size:13px;line-height:1.5}
+.workshop-route-choice .btn{flex-shrink:0}
+.workshop-sessions-body .announced-sessions-title{margin:4px 0 0}
+.workshop-sessions-body [hidden]{display:none!important}
+@media(min-width:721px) and (max-width:1079px){
+ :root{--uniform-card-width:calc((100% - 12px)/2)}
+ #compactBooks{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:720px){
+ :root{--uniform-card-width:100%;--uniform-card-height:165px}
+ #compactBooks{grid-template-columns:minmax(0,1fr)}
+ #workshops #workshopTrack{grid-auto-columns:var(--uniform-card-width)}
+ .workshop-route-choice{align-items:flex-start;flex-direction:column;gap:9px}
+ .logo.new-brand-logo .logo-more{transform:translateY(-4px)}
+}
+
+/* V61 — equal workshop entry cards, with real season details in their own area. */
+.workshop-choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}
+.workshop-choice-card{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:22px;border:1px solid #ded2f2;border-radius:10px;min-width:0;background:#f8f4ff;box-shadow:0 3px 10px #4625830b}
+.workshop-choice-card.workshop-choice-new{background:#fff;border-color:#ded2f2}
+.workshop-choice-icon{display:grid;place-items:center;background:#eadfff;color:#5930a4;width:44px;height:44px;border-radius:8px;font-size:26px;font-weight:700;line-height:1}
+.workshop-choice-card h3{font:700 24px/1.2 var(--serif);color:#462583;margin:2px 0 0}
+.workshop-choice-card p{font-size:14px;line-height:1.55;color:#473e56;margin:0;flex:1}
+.workshop-choice-card .workshop-choice-status{display:flex;align-items:center;gap:7px;color:#5930a4;font-size:13px;font-weight:650;margin-top:5px;min-height:22px}
+.workshop-status-dot{width:8px;height:8px;background:#9272cc;border-radius:50%;flex:0 0 8px}
+.workshop-choice-new .workshop-status-dot{background:#48936b}
+.workshop-choice-card .workshop-choice-action{width:100%;justify-content:center;margin-top:1px;min-height:44px;border-radius:6px}
+.workshop-choice-action:disabled{cursor:not-allowed;opacity:1;color:#766884;background:#eee9f5;border:1px solid #ded5e9;box-shadow:none}
+.workshop-announced-details{display:grid;gap:12px;padding:16px 0 0;border-top:1px solid #e5dafb;min-width:0}
+.workshop-announced-details .announced-sessions-title{font-size:22px;margin:0}
+.workshop-announced-details .workshop-session-card h3{font-size:20px;margin:0}
+@media(max-width:650px){
+ .workshop-choice-grid{grid-template-columns:1fr;gap:12px}
+ .workshop-choice-card{padding:17px;gap:8px}
+ .workshop-choice-card h3{font-size:21px}
+}
+
+/* V62 — transparent hero portrait and workshop confirmation on the parent dialog. */
+.editorial-hero .hero-portrait{object-fit:cover;object-position:50% 0%;mask-image:none;-webkit-mask-image:none}
+.bio-grid .bio-portrait-cutout{border:0;background:#f7f3ff;border-radius:8px;object-fit:contain;max-height:350px}
+.workshop-return-status{padding:13px 16px;border:1px solid #c6e3d3;border-left:4px solid #48936b;border-radius:7px;background:#edf8f2;color:#24523a;outline-offset:3px}
+.workshop-return-status strong{font-size:16px;display:block}
+.workshop-return-status p{margin:4px 0 0;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+@media(max-width:660px){.editorial-hero .hero-portrait{object-fit:cover;object-position:50% 0%;mask-image:none;-webkit-mask-image:none}}

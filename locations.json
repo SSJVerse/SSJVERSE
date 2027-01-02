@@ -2,7 +2,17 @@
   "enabled": false,
   "venues": [
     {
-      "enabled": true,
+      "enabled": false,
+      "upcoming": true,
+      "event": "",
+      "date": "",
+      "status": "Upcoming workshop",
+      "venue": "",
+      "address": "",
+      "placeId": ""
+    },
+    {
+      "enabled": false,
       "event": "Comic Workshop · August 2026",
       "status": "Past event",
       "venue": "Off The Shelf — Books & Stationery",

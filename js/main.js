@@ -11,7 +11,7 @@ const art=[{"title": "Memes and Memories", "image": "assets/images/333588a2e9f8.
 let bookIndex=0,artIndex=0;
 let catalogue=SSJCatalogue.empty();
 const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function renderBooks(){const b=books[bookIndex];$("bookCover").src=b.image;$("bookCover").alt="Cover of "+b.title;$("bookYear").textContent="Published "+b.year;$("bookTitle").textContent=b.title;$("bookSubtitle").textContent=b.subtitle;$("bookSubtitle").hidden=!b.subtitle;$("bookCredit").textContent=bookCredit;$("bookDescription").textContent=b.description;$("bookCatalogueStatus").textContent=SSJCatalogue.description(catalogue.products[bookIndex]);$("bookLink").href=b.url;$("bookCounter").textContent="Book "+(bookIndex+1)+" of "+books.length;$("bookPrev").disabled=bookIndex===0;$("bookNext").disabled=bookIndex===books.length-1}
+function renderBooks(){const b=books[bookIndex];$("bookCover").src=b.image;$("bookCover").alt="Cover of "+b.title;$("bookYear").textContent="Published "+b.year;$("bookTitle").textContent=b.title;$("bookSubtitle").textContent=b.subtitle;$("bookSubtitle").hidden=!b.subtitle;$("bookCredit").textContent=bookCredit;$("bookDescription").textContent=b.description;$("bookLink").href=b.url;$("bookCounter").textContent="Book "+(bookIndex+1)+" of "+books.length;$("bookPrev").disabled=bookIndex===0;$("bookNext").disabled=bookIndex===books.length-1}
 function turnTo(i){if(i<0||i>=books.length||i===bookIndex)return;bookIndex=i;renderBooks()}
 $("bookPrev").onclick=()=>turnTo(bookIndex-1);$("bookNext").onclick=()=>turnTo(bookIndex+1);
 $("openbook").addEventListener("keydown",e=>{if(e.key==="ArrowRight")turnTo(bookIndex+1);if(e.key==="ArrowLeft")turnTo(bookIndex-1)});
@@ -35,11 +35,13 @@ const portfolioSeries=[{"title":"Using AI responsibly","publisher":"Psyche & Cyb
 const features={
 general:{title:"General enquiry",intro:"<p>Send a message to the SSJVERSE team.</p>",fields:[{id:"message",label:"Your message",type:"textarea"}]},
 signed:{title:"Signed book quotation request",intro:'<p>Select one or more author-signed books. Availability and all charges will be confirmed by the SSJVERSE team before payment.</p>',fields:[{id:"country",label:"Destination country",type:"text",value:"India"},{id:"postal",label:"PIN / postal code",type:"text",placeholder:"Delivery postcode"},{id:"message",label:"Personalised message (optional)",type:"textarea",optional:true}]},
-workshop:{title:"Creative workshops",intro:'<p>Visual storytelling, comic creation and illustration workshops.</p><div class="calendar-status"><strong>Upcoming workshops</strong>Dates to be announced. No sessions are currently advertised for booking.</div><p>Tell the SSJVERSE studio when and how you would like to participate.</p>',fields:[{id:"topic",label:"Workshop interest",type:"select",options:["Visual storytelling","Comic creation","Illustration","School / group workshop"]},{id:"format",label:"Preferred format",type:"select",options:["Online","In person","Either"]},{id:"month",label:"Preferred month (optional)",type:"month",optional:true},{id:"group",label:"Group size (optional)",type:"number",min:1,max:1000,optional:true},{id:"message",label:"Additional comments (optional)",type:"textarea",optional:true}]},
-commission:{title:"Commission an illustration",intro:'<p>Share a creative brief with the SSJVERSE studio. Scope, timeline, rights and fees must be agreed before work begins.</p>',fields:[{id:"kind",label:"Project type",type:"select",options:["Book illustration","Comic / editorial","Artwork licence","Poster / digital design","Other"]},{id:"count",label:"Approximate illustrations (optional)",type:"number",min:1,max:1000,optional:true},{id:"timeline",label:"Target timeline (optional)",type:"text",optional:true},{id:"message",label:"Project brief",type:"textarea"}]},
+workshop:{title:"New workshop enquiry",intro:'<p>Request a future or customised creative workshop for yourself, your school, library or group. Tell us your preferred topic, format and timing.</p><div class="feature-note">This is an interest or new workshop request, not enrolment in an announced session. No seat is reserved and no payment is requested.</div>',fields:[{id:"topic",label:"Workshop interest",type:"select",options:["Visual storytelling","Comic creation","Illustration","School / group workshop"]},{id:"format",label:"Preferred format",type:"select",options:["Online","In person","Either"]},{id:"month",label:"Preferred month (optional)",type:"month",optional:true},{id:"group",label:"Group size (optional)",type:"number",min:1,max:1000,optional:true},{id:"message",label:"Additional comments (optional)",type:"textarea",optional:true}]},
+workshopRegistration:{title:"Workshop enrolment request",intro:"",fields:[{id:"seats",label:"Number of participants",type:"number",min:1,max:20,value:"1"},{id:"book_interest",label:"Signed-book purchase during the workshop",type:"select",options:["Not decided","Interested in purchasing signed books during the workshop","Not interested"]},{id:"message",label:"Questions or additional information (optional)",type:"textarea",optional:true}]},
+commission:{title:"Commission an illustration",intro:'<p>Share a creative brief with the SSJVERSE studio. Scope, timeline, rights and fees must be agreed before work begins.</p>',fields:[{id:"kind",label:"Project type",type:"select",options:["Book illustration","Comic / editorial","Artwork licence","Poster / digital design","Personalised canvas art","Other"]},{id:"count",label:"Approximate illustrations (optional)",type:"number",min:1,max:1000,optional:true},{id:"timeline",label:"Target timeline (optional)",type:"text",optional:true},{id:"message",label:"Project brief",type:"textarea"}]},
 press:{title:"Press, publishers & partnerships",intro:'<div class="media-facts"><strong>Shrinidhi S. J. · Author & illustrator</strong><p>Based in India. Three published books and three consecutive years of youngest-author recognition (2024–2026).</p><p>Illustration work includes contributions to <em>From Roots to Wings</em> and <em>Psyche & Cyber</em>.</p></div><p>Enquiries for interviews, book events, publishing, rights and school invitations. Media assets and permissions are available on request, subject to approval.</p>',fields:[{id:"kind",label:"Enquiry type",type:"select",options:["Press / interview","Publisher / rights","School or book fair invitation","Creative partnership","Other"]},{id:"organisation",label:"Organisation (optional)",type:"text",optional:true},{id:"timeline",label:"Proposed date or timeline (optional)",type:"text",optional:true},{id:"message",label:"Brief / request",type:"textarea"}]},
 digital:{title:"Digital book availability",intro:'<p>Digital availability can help readers in remote locations and overseas. No e-book file is available through this website unless publishing rights and the edition are confirmed.</p><div class="feature-note">This is an enquiry only; no download or payment is offered.</div>',fields:[{id:"book",label:"Book",type:"select",options:books.map(b=>b.title)},{id:"format",label:"Preferred format",type:"select",options:["E-book","Accessible digital edition","Any available digital format"]},{id:"country",label:"Country (optional)",type:"text",optional:true},{id:"message",label:"Additional comments (optional)",type:"textarea",optional:true}]}
 };
+let selectedWorkshop=null;
 let activeFeature="",exhibitIndex=0,featureVersion=0,featureBusy=false,activeEnquiryRef="";
 const contactFields=[{id:"name",label:"Your name",type:"text"},{id:"email",label:"Your email address",type:"email"}];
 function fieldMarkup(f){const required=f.optional?"":"required",common='id="feature_'+f.id+'" name="'+f.id+'" '+required, label=escapeHTML(f.label);let control;if(f.type==="select")control='<select '+common+'>'+f.options.map(o=>'<option>'+escapeHTML(o)+'</option>').join("")+'</select>';else if(f.type==="textarea")control='<textarea '+common+' maxlength="600" rows="3"></textarea>';else control='<input '+common+' type="'+f.type+'" '+(f.min!==undefined?'min="'+f.min+'" ':'')+(f.max!==undefined?'max="'+f.max+'" ':'')+(f.value!==undefined?'value="'+escapeHTML(f.value)+'" ':'')+(f.placeholder?'placeholder="'+escapeHTML(f.placeholder)+'" ':'')+(f.type==="text"?'maxlength="100"':f.type==="email"?'maxlength="254" autocomplete="email"':'')+'>';return '<label class="'+(f.type==="textarea"?"full":"")+'">'+label+control+'</label>'}
@@ -85,6 +87,7 @@ function basketUpdate(){
  const estimate=SSJCatalogue.subtotal(catalogue,counts);
  const blocked=counts&&counts.some((n,i)=>n>0&&catalogue.products[i].availability==="unavailable");
  $("basketEstimate").textContent=blocked?"Remove currently unavailable books before requesting your quote.":!counts||!total?"":estimate===null?"Book subtotal to be confirmed":"Indicative book subtotal: "+SSJCatalogue.money(estimate)+" (excludes packaging and shipping)";
+
  const savedCount=basketQuantities.reduce((n,v)=>n+v,0);
  $("basketOpen").textContent="Book enquiry basket ("+savedCount+")";
 }
@@ -99,6 +102,10 @@ function basketReset(){basketQuantities=books.map(()=>0);basketDisplay(true);}
 $("bookBasket").addEventListener("input",basketUpdate);
 $("basketClear").addEventListener("click",basketReset);
 function validateFollowup(){
+ if(activeFeature==="workshopRegistration"){
+  const seats=Number($("feature_seats").value);
+  if(!selectedWorkshop||selectedWorkshop.status!=="open"||!Number.isInteger(seats)||seats<1||seats>20){featureStatus("Check your registration","Enter between 1 and 20 participants for an open workshop.");return false;}
+ }
  if(activeFeature==="signed"){
   const counts=basketRead();
   if(!counts||!counts.some(n=>n>0)){featureStatus("Choose your books","Select at least one book, with a whole quantity from 0 to 20 for each title.");$("basketQty0").focus();return false;}
@@ -122,7 +129,13 @@ function validateFollowup(){
  }
  return true;
 }
-function openFeature(key,bookChoice){if(key==="faq"){openDialog($("faqDialog"));return}if(key==="exhibition"){exhibitIndex=0;renderExhibit();openDialog($("exhibitionDialog"));return}const f=features[key];if(!f)return;activeFeature=key;featureVersion++;activeEnquiryRef="";$("featureForm").hidden=false;$("featureSubmit").disabled=featureBusy;$("featureSubmit").textContent=featureBusy?"Sending…":"Send enquiry";$("featureBotcheck").checked=false;$("deliveryNotice").hidden=key!=="signed";$("featureTitle").textContent=f.title;$("featureIntro").innerHTML=f.intro;$("featureFields").innerHTML=[...contactFields,...f.fields].map(fieldMarkup).join("");$("featureContactPreference").value="email";syncFollowup(true);$("featureOutput").hidden=true;basketDisplay(key==="signed",bookChoice);if(books[bookChoice]&&$("feature_book"))$("feature_book").value=books[bookChoice].title;openDialog($("featureDialog"))}
+function openWorkshopEnrollment(event){
+ if(!event||event.status!=="open")return;
+ selectedWorkshop=event;
+ features.workshopRegistration.intro='<p><strong>'+escapeHTML(event.title)+'</strong><br>'+escapeHTML(event.date)+' · '+escapeHTML(event.time)+'<br>'+escapeHTML(event.mode==="online"?"Online · Zoom":event.venue)+'</p><p>'+escapeHTML(event.feePaise===null?"Fee to be confirmed":event.feePaise===0?"Free session":SSJCatalogue.money(event.feePaise)+" per participant")+'</p><div class="feature-note">'+(event.demo?"DEMO ONLY: no enquiry will be sent, no payment or seat reservation. ":"")+'Your request does not reserve a seat. SSJVERSE will verify availability, share payment details privately if needed, and confirm your seat after verification.'+(event.mode==="online"?" Your Zoom link will be sent privately with confirmation.":"")+'</div>';
+ openFeature("workshopRegistration");
+}
+function openFeature(key,bookChoice){if(key==="faq"){openDialog($("faqDialog"));return}if(key==="exhibition"){exhibitIndex=0;renderExhibit();openDialog($("exhibitionDialog"));return}const f=features[key];if(!f||key==="workshopRegistration"&&!selectedWorkshop)return;if(key!=="workshopRegistration")selectedWorkshop=null;activeFeature=key;featureVersion++;activeEnquiryRef="";$("featureForm").hidden=false;$("featureSubmit").disabled=featureBusy;$("featureSubmit").textContent=featureBusy?"Sending…":key==="workshopRegistration"?"Request enrolment":"Send enquiry";$("featureBotcheck").checked=false;$("deliveryNotice").hidden=key!=="signed";$("featureTitle").textContent=f.title;$("featureIntro").innerHTML=f.intro;if(key==="workshop"&&$("upcomingWorkshopLink")&&!$("upcomingWorkshopLink").hidden){$("featureIntro").innerHTML="<p>Upcoming workshop: "+escapeHTML($("upcomingWorkshopStatus").textContent)+" · "+escapeHTML($("upcomingWorkshopVenue").textContent)+".</p><p>Share your interest below. Attendance and availability will be confirmed by SSJVERSE. 30% off signed books purchased during a workshop.</p>";}$("featureFields").innerHTML=[...contactFields,...f.fields].map(fieldMarkup).join("");$("featureContactPreference").value="email";syncFollowup(true);$("featureOutput").hidden=true;basketDisplay(key==="signed",bookChoice);if(books[bookChoice]&&$("feature_book"))$("feature_book").value=books[bookChoice].title;openDialog($("featureDialog"))}
 const enquiryKey="d2879146-0be3-4bca-8dac-e11405320aa2";
 function newEnquiryReference(){
  const parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
@@ -139,6 +152,14 @@ function enquiryPayload(){
  }
  payload.preferred_contact=$("featureContactPreference").value==="whatsapp"?"WhatsApp":"Email";
  if(payload.preferred_contact==="WhatsApp"&&whatsappNumber()&&$("featureWhatsAppConsent").checked){payload.whatsapp_number=whatsappNumber();payload.whatsapp_enquiry_consent="Yes — enquiry and related order updates only";}
+ if(activeFeature==="workshopRegistration"){
+  if(!selectedWorkshop||selectedWorkshop.status!=="open")throw Error("Workshop unavailable");
+  const w=selectedWorkshop;const seats=Number(payload.seats);
+  if(!Number.isInteger(seats)||seats<1||seats>20)throw Error("Invalid seats");
+  payload.workshop_reference=w.id;payload.workshop_title=w.title;payload.workshop_date=w.date;payload.workshop_time=w.time;payload.workshop_mode=w.mode==="online"?"Online (Zoom)":"In person";payload.workshop_venue=w.mode==="online"?"Zoom link shared privately after confirmation":w.venue;
+  payload.indicative_workshop_fee=w.feePaise===null?"To be confirmed":SSJCatalogue.money(w.feePaise*seats)+" (subject to seat availability and confirmed fee)";
+  payload.request_note="Enrolment request only. Confirm available seats and payment details; send seat confirmation after verified payment. Book offer applies only to signed books purchased during the workshop.";
+ }
  if(activeFeature==="signed"){
   const counts=basketRead();
   if(!counts||!counts.some(n=>n>0))throw new Error("Select at least one book.");
@@ -149,6 +170,7 @@ function enquiryPayload(){
   const estimate=SSJCatalogue.subtotal(catalogue,counts);
   payload.indicative_book_subtotal=estimate===null?"To be confirmed":SSJCatalogue.money(estimate)+" (book prices only; not a confirmed quote)";
   payload.request_note="Quote required: confirm availability, book price, packaging, delivery service and total before requesting payment or full delivery address.";
+
  }
  if($("featureBotcheck").checked)payload.botcheck="on";
  return payload;
@@ -157,6 +179,17 @@ function featureStatus(title,message){
  $("featureStatusTitle").textContent=title;
  $("featureStatusText").textContent=message;
  $("featureOutput").hidden=false;
+}
+function returnToWorkshopAfterSuccess(){
+ const parent=$("workshopSessions"),child=$("featureDialog");
+ if(!parent?.open||!["workshop","workshopRegistration"].includes(activeFeature))return false;
+ $("workshopReturnTitle").textContent=$("featureStatusTitle").textContent;
+ $("workshopReturnText").textContent=$("featureStatusText").textContent;
+ $("workshopReturnStatus").hidden=false;
+ if(child.open)child.close();
+ $("workshopReturnStatus").focus({preventScroll:true});
+ $("workshopReturnStatus").scrollIntoView({block:"nearest"});
+ return true;
 }
 async function sendEnquiry(){
  if(featureBusy||!features[activeFeature]||!$("featureForm").reportValidity())return;
@@ -169,6 +202,12 @@ async function sendEnquiry(){
   payload.enquiry_reference=activeEnquiryRef;
   payload.subject+=" | "+activeEnquiryRef;
  }catch(error){featureStatus("Unable to prepare your enquiry","Please try again or email contact@ssjverse.com directly.");return;}
+ if(activeFeature==="workshopRegistration"&&selectedWorkshop?.demo){
+  $("featureForm").hidden=true;
+  featureStatus("Demo enrolment request prepared","This is a private sample. No email was sent, no payment was collected and no seat was reserved. A real enrolment would receive a reference and be reviewed by SSJVERSE.");
+  returnToWorkshopAfterSuccess();
+  return;
+ }
  const controller=new AbortController();
  featureBusy=true;$("featureSubmit").disabled=true;$("featureSubmit").textContent="Sending…";
  $("featureOutput").hidden=true;
@@ -179,8 +218,8 @@ async function sendEnquiry(){
   if(!response.ok||result.success!==true)throw new Error("Submission not confirmed");
   if(version===featureVersion){
    $("featureForm").reset();if(activeFeature==="signed")basketReset();$("featureForm").hidden=true;
-   featureStatus("Thank you for reaching out!",(payload.preferred_contact==="WhatsApp"?"Your enquiry has been submitted. The SSJVERSE team will review it and contact you on WhatsApp or by email if needed.":"Your enquiry has been submitted. The SSJVERSE team will review it and reply by email.")+" Your enquiry reference: "+payload.enquiry_reference+". Please keep this reference for follow-up. This is not an order or payment confirmation.");
-   if($("featureDialog").open)$("featureOutput").focus();
+   featureStatus(activeFeature==="workshopRegistration"?"Enrolment request received":"Thank you for reaching out!",(payload.preferred_contact==="WhatsApp"?"Your enquiry has been submitted. The SSJVERSE team will review it and contact you on WhatsApp or by email if needed.":"Your enquiry has been submitted. The SSJVERSE team will review it and reply by email.")+" Your enquiry reference: "+payload.enquiry_reference+". Please keep this reference for follow-up. This is not an order, seat reservation or payment confirmation.");
+   if(!returnToWorkshopAfterSuccess()&&$("featureDialog").open)$("featureOutput").focus();
   }
  }catch(error){
   if(version===featureVersion){
@@ -188,7 +227,7 @@ async function sendEnquiry(){
    if($("featureDialog").open)$("featureOutput").focus();
   }
  }finally{
-  clearTimeout(timeout);featureBusy=false;$("featureSubmit").disabled=false;$("featureSubmit").textContent="Send enquiry";
+  clearTimeout(timeout);featureBusy=false;$("featureSubmit").disabled=false;$("featureSubmit").textContent=activeFeature==="workshopRegistration"?"Request enrolment":"Send enquiry";
  }
 }
 $("featureContactPreference").addEventListener("change",()=>syncFollowup());
@@ -211,7 +250,7 @@ document.querySelectorAll('[data-scroll-row="'+id+'"]').forEach(b=>{b.disabled=N
 }
 function scrollShelf(id,dir){
 const track=$(id);if(!track||!dir||typeof track.scrollBy!=="function")return;
-const card=track.querySelector(".compact-project,.compact-recognition,.event-card");const step=card?card.getBoundingClientRect().width+10:track.clientWidth*.8;
+const card=track.querySelector(".compact-project,.compact-recognition,.event-card");const step=card?card.getBoundingClientRect().width+(["illustrationTrack","comicCollection","workshopTrack"].includes(id)?12:10):track.clientWidth*.8;
 track.scrollBy({left:dir*step,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});
 }
 function initShelves(){
@@ -225,11 +264,11 @@ window.addEventListener("resize",()=>{updateShelfControls("illustrationTrack");u
 }
 $("compactBooks").addEventListener("error",e=>{const img=e.target;if(!img.dataset||!img.dataset.coverFallback)return;const fallback=img.dataset.coverFallback;delete img.dataset.coverFallback;img.src=fallback;},true);
 function renderCompactBooks(){
-$("compactBooks").innerHTML=books.map((b,i)=>'<button class="compact-book-card" data-book-detail="'+i+'" aria-label="Explore '+escapeHTML(b.title)+'"><span class="mini-book-cover"><img loading="lazy" src="'+previewImage(b.image)+'" data-cover-fallback="'+b.image+'" alt="Cover of '+escapeHTML(b.title)+'"></span><span class="compact-book-copy"><small>'+escapeHTML(b.year)+'</small><strong>'+escapeHTML(b.title)+'</strong>'+(b.subtitle?'<span class="book-subtitle">'+escapeHTML(b.subtitle)+'</span>':'')+'<span class="book-credit">'+escapeHTML(bookCredit)+'</span><span class="catalogue-card-status">'+escapeHTML(SSJCatalogue.description(catalogue.products[i]))+'</span><span class="book-card-description">'+escapeHTML(b.description)+'</span><span class="compact-link">View details →</span></span></button>').join("");
+$("compactBooks").innerHTML='<article class="upcoming-project-card upcoming-book"><h3>Upcoming Book</h3><p>Graphic Novel</p></article>'+books.map((b,i)=>'<button class="compact-book-card" data-book-detail="'+i+'" aria-label="Explore '+escapeHTML(b.title)+'"><span class="mini-book-cover"><img loading="lazy" src="'+previewImage(b.image)+'" data-cover-fallback="'+b.image+'" alt="Cover of '+escapeHTML(b.title)+'"></span><span class="compact-book-copy"><small>'+escapeHTML(b.year)+'</small><strong>'+escapeHTML(b.title)+'</strong>'+(b.subtitle?'<span class="book-subtitle">'+escapeHTML(b.subtitle)+'</span>':'')+'<span class="book-credit">'+escapeHTML(bookCredit)+'</span><span class="book-card-description">'+escapeHTML(b.description)+'</span><span class="compact-link">View details →</span></span></button>').join("");
 }
 function openShelf(i){if(!books[i])return;bookIndex=i;renderBooks();openDialog($("bookshelfDialog"))}
 function renderPortfolio(){$("comicCollection").innerHTML=portfolioSeries.slice(0,5).map((item,i)=>compactProject(item,i)).join("");$("workshopCover").src=previewImage(portfolioSeries[5].pages[0].image)}
-function renderIllustrationProjects(){$("illustrationProjects").innerHTML=[6,7,8,9,13].map(i=>compactProject(portfolioSeries[i],i)).join("");$("pressCover").src=previewImage(portfolioSeries[11].pages[0].image);$("pressCover2025").src=previewImage(portfolioSeries[14].pages[0].image)}
+function renderIllustrationProjects(){$("illustrationProjects").innerHTML='<article class="upcoming-project-card upcoming-illustration"><h3>Upcoming Illustrations</h3><p>Work in progress</p></article>'+[6,7,8,9,13].map(i=>compactProject(portfolioSeries[i],i)).join("");$("pressCover").src=previewImage(portfolioSeries[11].pages[0].image);$("pressCover2025").src=previewImage(portfolioSeries[14].pages[0].image)}
 function renderRecognition(){
 const awards='<article class="compact-recognition recognition-awards"><button class="award-pile" data-open="honours" aria-label="View all three Youngest Author awards"><img loading="lazy" src="assets/thumbs/2b2f549668fc.webp" alt="2024 award"><img loading="lazy" src="assets/thumbs/7b2c6550adaf.webp" alt="2025 award"><img loading="lazy" src="assets/thumbs/ce5518af81f0.webp" alt="2026 award"></button><div><p class="kicker">Gurucool · 2024–2026</p><h3>3 consecutive Youngest Author awards</h3><button class="btn text" data-open="honours">View recognitions →</button><button class="btn text" data-open="awardvideo">2025 award video ↗</button></div></article>';
 const certificates='<article class="compact-recognition"><div><p class="kicker">Gurucool Publishing · 2025</p><h3>Certificate of Appreciation</h3><p>From Roots to Wings</p><button class="btn text" data-gallery="10">View certificate summary →</button></div></article><article class="compact-recognition"><button class="mini-certificate" data-gallery="12" aria-label="View Photoshop certificate"><img loading="lazy" src="'+previewImage(portfolioSeries[12].pages[0].image)+'" alt="Photoshop certificate"></button><div><p class="kicker">Little Inventors · 2025</p><h3>Photoshop</h3><button class="btn text" data-gallery="12">View certificate →</button></div></article>';
