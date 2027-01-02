@@ -2,24 +2,37 @@
 (()=>{
  const by=id=>document.getElementById(id),dialog=by("canvasStudio"),gallery=by("canvasSamples");
  if(!dialog||!gallery)return;
- let selected=null;
- gallery.addEventListener("click",event=>{
-  const button=event.target.closest("button[data-canvas-sample]");
-  if(!button)return;
-  const wasSelected=button.getAttribute("aria-pressed")==="true";
-  for(const item of gallery.querySelectorAll("[data-canvas-sample]"))item.setAttribute("aria-pressed","false");
-  selected=wasSelected?null:{id:button.dataset.canvasSample,title:button.dataset.canvasTitle};
-  if(selected)button.setAttribute("aria-pressed","true");
-  by("canvasSelected").textContent=selected?"Selected: "+selected.title:"No sample selected · you can still request a custom canvas.";
-  by("canvasStatus").textContent="";
+ const inputs=Array.from(gallery.querySelectorAll("input[data-canvas-sample]")),selected=new Set();
+ function sync(){
+  for(const input of inputs){input.checked=selected.has(input.dataset.canvasSample);input.closest(".canvas-choice").classList.toggle("selected",input.checked);}
+  by("canvasSelected").textContent=selected.size+" selected";
+  by("canvasClear").disabled=selected.size===0;
+ }
+ function clear(){selected.clear();sync();}
+ function open(){if(!dialog.open)dialog.showModal();sync();}
+ gallery.addEventListener("change",event=>{
+  const input=event.target.closest("input[data-canvas-sample]");
+  if(!input||!inputs.includes(input))return;
+  if(input.checked)selected.add(input.dataset.canvasSample);else selected.delete(input.dataset.canvasSample);
+  sync();
  });
- by("openCanvasStudio").addEventListener("click",()=>{if(!dialog.open)dialog.showModal();});
+ by("openCanvasStudio").addEventListener("click",open);
+ by("featuredCanvasGallery").addEventListener("click",event=>{
+  const card=event.target.closest("[data-featured-canvas]");if(!card)return;
+  const sample=inputs.find(input=>input.dataset.canvasSample===card.dataset.featuredCanvas);
+  if(sample)selected.add(sample.dataset.canvasSample);
+  open();
+ });
  by("closeCanvasStudio").addEventListener("click",()=>dialog.close());
+ by("canvasClear").addEventListener("click",clear);
+ dialog.addEventListener("canvas-enquiry-confirmed",clear);
  by("canvasEnquire").addEventListener("click",()=>{
-  const words=by("canvasWords").value.trim(),colour=by("canvasColour").value.trim();
-  if(!selected&&!words){by("canvasStatus").textContent="Choose a sample or enter your own words.";by("canvasWords").focus();return;}
-  dialog.close();openFeature("commission");by("feature_kind").value="Personalised canvas art";
-  by("feature_message").value=["Hand-painted quote canvas",selected?"Reference: CANVAS-"+selected.id.padStart(2,"0")+" · "+selected.title:"Reference: Original custom design",words?"Words: "+words:"Words: As in selected sample",colour?"Preferred colour: "+colour:"Preferred colour: Artist's suggestion"].join("\n");
-  by("feature_message").focus();
+  const items=inputs.filter(input=>selected.has(input.dataset.canvasSample)).map(input=>({
+   id:"CANVAS-"+input.dataset.canvasSample.padStart(2,"0"),
+   title:input.dataset.canvasTitle,
+   image:input.closest(".canvas-choice").querySelector("img").getAttribute("src")
+  }));
+  openCanvasEnquiry(items);
  });
+ sync();
 })();
